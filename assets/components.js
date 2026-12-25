@@ -11,6 +11,7 @@ var SiteComponents = (function () {
     { label: "Home", href: "index.html" },
     { label: "About", href: "about.html" },
     { label: "Games", href: "games.html" },
+    { label: "Writing", href: "writing.html" },
     { label: "Myth-o-Magic", href: "myth-o-magic.html" },
     { label: "Adventure", href: "adventure.html" },
     { label: "Scene Partner", href: "scene-partner.html" }

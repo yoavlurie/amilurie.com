@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="The Greek gods start a group chat. A texting story by Ami.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="amilurie.com">
+<meta property="og:url" content="https://amilurie.com/greek-gods">
+<meta property="og:title" content="greek mythology texting">
+<meta property="og:description" content="The Greek gods start a group chat. A texting story. By Ami.">
+<meta name="twitter:card" content="summary">
+<title>Greek mythology texting</title>
+<style>
+body{margin:0}[hidden]{display:none!important}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--grey:light-dark(#e9e9eb,#26262a);--sub:light-dark(#6b6b70,#9a9aa1);--bar:light-dark(#f6f6f8,#161618);--line:light-dark(#d4d4d8,#333338);--blue:#0a6fe8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,Roboto,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:3}
+.in{max-width:560px;margin:auto}
+header,main{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bar);border-bottom:1px solid var(--line);padding-block:10px;text-align:center}
+.faces{display:flex;justify-content:center}
+.faces svg{width:42px;height:42px;margin-inline:-5px;border-radius:50%;box-shadow:0 0 0 2px var(--bar)}
+#name{font-size:15px;font-weight:600;margin-top:6px}
+main{padding-block:22px 40px}
+h1{font-size:32px;line-height:1.05;margin:0;text-align:center;letter-spacing:-.02em}
+h2{font-size:17px;font-weight:500;color:var(--sub);margin:6px 0 0;text-align:center}
+.day,.note{text-align:center;color:var(--sub);font-size:13px}
+.day{font-weight:600;margin:30px 0 14px}
+.note{margin:12px 0}
+.note b{color:var(--ink);font-weight:600}
+.msg{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:8px;margin-top:12px;align-items:end}
+.msg svg{width:36px;height:36px;border-radius:50%;grid-row:2}
+.who{grid-column:2;font-size:13px;color:var(--sub);padding-left:14px;margin-bottom:3px}
+.b{grid-column:2;justify-self:start;max-width:84%;padding:9px 14px;border-radius:20px 20px 20px 5px;background:var(--grey);overflow-wrap:anywhere}
+.me{grid-template-columns:minmax(0,1fr) 36px}
+.me svg{grid-column:2}
+.me .who,.me .b{grid-column:1}
+.me .who{text-align:right;padding:0 14px 0 0}
+.me .b{justify-self:end;grid-row:2;background:var(--blue);color:#fff;border-radius:20px 20px 5px 20px}
+.pic{margin:4px 0 0 44px;max-width:300px}.pic svg{display:block;width:100%;border-radius:20px}
+.end{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);text-align:center;font-size:22px;font-weight:700}
+.by{margin:10px 0 0;text-align:center;font-weight:600}
+.pic.mine{margin:4px 44px 0 auto}
+h3{font-size:32px;line-height:1.05;letter-spacing:-.02em;text-align:center;margin:72px 0 0}
+.next{margin-top:3px}.next .who,.next svg{display:none}
+.back{display:block;width:fit-content;margin:0 auto 16px;padding:4px 8px;font-size:13px;font-weight:600;color:var(--sub);text-decoration:none;border-radius:8px}
+.back:hover{color:var(--ink)}.back:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="in"><div class="faces" id="faces"></div><div id="name" aria-live="off">primordial gods</div></div></header>
+<main><div class="in"><a class="back" href="/writing.html">← Ami's writing</a><h1>greek mythology texting</h1><h2>primordial gods</h2><p class="by">By Ami Lurie</p><div id="chat"></div></div></main>
+<script>
+{
+const eyes=(y,c='#fff')=>`<g fill="${c}"><circle cx="38" cy="${y}" r="7"/><circle cx="62" cy="${y}" r="7"/></g><g fill="#111"><circle cx="39" cy="${y+1}" r="3.5"/><circle cx="63" cy="${y+1}" r="3.5"/></g>`;
+const smile=(y,c='#111')=>`<path d="M38 ${y}Q50 ${y+13} 62 ${y}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`;
+const art={
+Chaos:`<rect width="100" height="100" fill="#2a1259"/><path d="M50 8C82 8 96 36 88 62S50 98 28 86 4 48 18 28 44 14 60 22" fill="none" stroke="#a45cff" stroke-width="11" stroke-linecap="round"/><circle cx="50" cy="53" r="29" fill="#6a2be0"/>${eyes(47)}<path d="M36 62Q50 80 66 58" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
+Gaia:`<rect width="100" height="100" fill="#bfe8f7"/><circle cx="50" cy="56" r="37" fill="#2f86d6"/><path d="M16 46Q30 20 52 22 62 34 46 40 42 54 26 56ZM60 66Q80 56 86 62 78 84 60 90 52 78 60 66Z" fill="#3fa552"/><path d="M50 20Q46 6 32 6 34 20 50 20Q54 4 70 6 68 20 50 20Z" fill="#2c7d3c"/>${eyes(50)}<path d="M41 70h18" stroke="#111" stroke-width="4" stroke-linecap="round"/>`,
+Uranus:`<rect width="100" height="100" fill="#0f2a66"/><g fill="#ffe28a"><circle cx="16" cy="20" r="3"/><circle cx="82" cy="16" r="4"/><circle cx="88" cy="70" r="2.5"/><circle cx="12" cy="66" r="2.5"/></g><path d="M24 78a17 17 0 0 1 0-34 27 27 0 0 1 52-2 18 18 0 0 1 2 36Z" fill="#dcebff"/>${eyes(54)}<path d="M29 43l15 5M71 43l-15 5M41 70h18" stroke="#111" stroke-width="4" stroke-linecap="round"/>`,
+Eros:`<rect width="100" height="100" fill="#ffd3df"/><path d="M30 46Q4 24 4 54 8 70 32 64ZM70 46Q96 24 96 54 92 70 68 64Z" fill="#fff"/><path d="M50 88C18 64 20 28 38 28 46 28 50 36 50 40 50 36 54 28 62 28 80 28 82 64 50 88Z" fill="#ee2f5b"/>${eyes(48)}${smile(62,'#fff')}`,
+Tarturas:`<rect width="100" height="100" fill="#5b1a12"/><path d="M0 100V62L16 44 30 58 44 34 58 56 74 38 100 64V100Z" fill="#1c0b0a"/><g fill="#ff7a1a"><path d="M30 70l16 5-14 7ZM70 70l-16 5 14 7Z"/></g>`,
+Nyx:`<rect width="100" height="100" fill="#11132e"/><g fill="#fff"><circle cx="14" cy="24" r="2.5"/><circle cx="86" cy="30" r="3"/><circle cx="90" cy="74" r="2"/></g><path d="M50 12C80 12 86 46 88 100H12C14 46 20 12 50 12Z" fill="#3b3f86"/><circle cx="50" cy="54" r="27" fill="#cfd3ff"/><path d="M56 14a11 11 0 1 0 6 17 13 13 0 0 1-6-17Z" fill="#ffe28a"/>${eyes(52)}${smile(64)}`,
+Kronos:`<rect width="100" height="100" fill="#8c1c2b"/><circle cx="50" cy="50" r="28" fill="#d9a077"/><path d="M24 34L20 8 36 20 50 4 64 20 80 8 76 34Z" fill="#f5c431"/><path d="M28 38l18 7M72 38l-18 7" stroke="#111" stroke-width="5" stroke-linecap="round"/>${eyes(50)}<path d="M40 66h20" stroke="#111" stroke-width="4" stroke-linecap="round"/><rect x="46" y="74" width="8" height="26" fill="#0b0b0b"/>`,
+Atlas:`<rect width="100" height="100" fill="#f0b27a"/><path d="M0 0H100V20L84 32 68 20 50 34 32 20 14 32 0 20Z" fill="#33508f"/><circle cx="50" cy="60" r="28" fill="#c98459"/><path d="M22 58Q20 30 50 30T78 58Q66 44 50 45T22 58Z" fill="#3a2418"/>${eyes(58)}<path d="M38 73h24" stroke="#111" stroke-width="5" stroke-linecap="round"/>`,
+Reah:`<rect width="100" height="100" fill="#cdb7ea"/><path d="M16 100Q10 16 50 16T84 100Z" fill="#6b2f1d"/><circle cx="50" cy="54" r="26" fill="#e8b591"/><path d="M24 50Q28 26 50 28 72 26 76 50 62 38 50 38 38 38 24 50Z" fill="#6b2f1d"/>${eyes(54)}<path d="M30 47h15M55 47h15" stroke="#6b2f1d" stroke-width="5"/><path d="M41 71Q50 65 59 71" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>`,
+Prometheus:`<rect width="100" height="100" fill="#23304f"/><path d="M50 2Q58 16 74 14 72 28 86 36L80 58H20L14 36Q28 32 26 14 42 18 50 2Z" fill="#ff7a1a"/><path d="M50 16Q56 28 68 30L70 50H30L32 30Q44 28 50 16Z" fill="#ffd23f"/><circle cx="50" cy="62" r="27" fill="#dba27c"/>${eyes(58)}${smile(70)}`,
+Epametheus:`<rect width="100" height="100" fill="#ffd76a"/><circle cx="50" cy="56" r="29" fill="#e3ae88"/><path d="M20 52L24 24 36 34 46 18 56 32 70 20 80 52Q66 38 50 40T20 52Z" fill="#2d7a78"/>${eyes(56)}<circle cx="50" cy="74" r="5" fill="#111"/>`,
+Oceanus:`<rect width="100" height="100" fill="#0b4f7d"/><circle cx="50" cy="46" r="28" fill="#6fcbbd"/><path d="M22 56Q34 66 50 64T78 56Q86 84 70 82 64 98 50 90 36 98 30 82 14 84 22 56Z" fill="#d9f4ff"/><path d="M22 40Q18 12 40 18 50 6 62 18 82 12 78 40 64 28 50 30 36 28 22 40Z" fill="#d9f4ff"/>${eyes(46)}<path d="M42 71h16" stroke="#0b4f7d" stroke-width="4" stroke-linecap="round"/>`,
+Leto:`<rect width="100" height="100" fill="#a9dfc0"/><path d="M20 92Q12 18 50 18T80 92Q66 98 50 90 34 98 20 92Z" fill="#f1cf62"/><circle cx="50" cy="54" r="26" fill="#8a5636"/><path d="M24 52Q28 26 50 28T76 52Q58 48 48 36 40 48 24 52Z" fill="#f1cf62"/>${eyes(56)}<path d="M40 68Q52 78 62 66" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`
+};
+const face=n=>`<svg viewBox="0 0 100 100" role="img" aria-label="${n}">${art[n]}</svg>`;
+const C='Chaos',G='Gaia',U='Uranus',E='Eros',T='Tarturas',N='Nyx',K='Kronos',A='Atlas',R='Reah',P='Prometheus',Ep='Epametheus',O='Oceanus',L='Leto';
+const selfie=`<svg viewBox="0 0 300 220" role="img" aria-label="Atlas takes a selfie while holding a jagged, twisting rock sky over his head"><defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e58a5b"/><stop offset="1" stop-color="#f3c58a"/></linearGradient></defs><rect width="300" height="220" fill="url(#dusk)"/><path d="M0 220V176L60 150 120 178 190 146 300 184V220Z" fill="#9a5a45"/><path d="M88 74L74 120 96 168 128 172 122 134 104 118 116 78Z" fill="#b9764e"/><path d="M84 220Q88 160 140 156H172Q222 160 230 220Z" fill="#d8d2c4"/><path d="M200 166L262 182 300 220H214Z" fill="#c98459"/><circle cx="156" cy="124" r="38" fill="#c98459"/><path d="M118 120Q116 82 156 82T194 120Q180 102 156 104T118 120Z" fill="#3a2418"/><circle cx="143" cy="122" r="6" fill="#fff"/><circle cx="171" cy="122" r="6" fill="#fff"/><circle cx="144" cy="121" r="3"/><circle cx="172" cy="121" r="3"/><path d="M134 110L150 114M180 110L164 114" stroke="#3a2418" stroke-width="4" stroke-linecap="round"/><rect x="142" y="138" width="30" height="11" rx="3" fill="#fff"/><path d="M149 138V149M157 138V149M165 138V149" stroke="#8a4a30" stroke-width="1.5"/><path d="M190 104q-7 10 0 14 7-4 0-14ZM122 134q-6 9 0 13 6-4 0-13Z" fill="#7cc8f2"/><path d="M0 0H300V44L276 72 254 48 226 84 204 54 176 76 150 50 126 82 98 74 80 88 62 52 34 78 0 46Z" fill="#33508f"/><path d="M0 0H300V20L262 40 220 22 170 46 120 20 70 42 24 22 0 34Z" fill="#4f74bd"/><path d="M40 60Q90 10 150 34T270 14" stroke="#9fbdf0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M78 72h40v12H82Z" fill="#c98459"/><g fill="#fff3b8"><circle cx="30" cy="36" r="2.5"/><circle cx="200" cy="14" r="2.5"/><circle cx="244" cy="52" r="2.5"/><circle cx="104" cy="50" r="2"/></g></svg>`;
+const room=`<svg viewBox="0 0 300 220" role="img" aria-label="A bare black room with a black-curtained window looking out on empty space"><rect width="300" height="220" fill="#1b1b21"/><path d="M0 220V178L46 156H254L300 178V220Z" fill="#101014"/><path d="M46 0V156M254 0V156M46 156H254M0 178L46 156M300 178L254 156" stroke="#2c2c35" stroke-width="2" fill="none"/><path d="M104 178L88 206H212L196 178Z" fill="#1c1e30"/><rect x="96" y="30" width="108" height="96" fill="#4a4a56"/><rect x="102" y="36" width="96" height="84" fill="#070a24"/><circle cx="166" cy="62" r="1.4" fill="#9aa2d8"/><path d="M150 36V120M102 78H198" stroke="#4a4a56" stroke-width="4"/><path d="M84 24H124Q122 78 104 134H80Q88 78 84 24ZM216 24H176Q178 78 196 134H220Q212 78 216 24Z" fill="#050507"/><path d="M97 26Q98 80 90 132M110 26Q110 80 98 132M203 26Q202 80 210 132M190 26Q190 80 202 132" stroke="#24242c" stroke-width="2" fill="none"/><path d="M74 24H226" stroke="#5c5c6a" stroke-width="4" stroke-linecap="round"/></svg>`;
+const story=[
+['day','1-1-0'],
+[C,'guys i was bord so i made this gc'],[G,'it is bored not bord. also what is a gc?'],[U,'group chat.'],[G,'Oh............'],[G,'what is this anyway?'],[E,"it's called texting."],[C,'and alzo spelling mistacs are aura'],[E,'IKR.'],[G,'what is Ikr?'],[U,'i know right.'],[G,'oh............'],
+['day','1-2-0'],
+['name',C,'aura farmers'],['name',E,'party peoples'],['name',C,'the rizzlers'],['name',E,'the goats'],['name',C,'skibity toilets'],['name',U,'Primordials'],['name',C,'Skibity Primordial Rizzlers'],
+[U,'BRO STOP RENAIMING THE CHAT!!!!!'],[C,'sorrrrrrrrrry.'],
+['day','1-3-0'],
+['add',C,'Tarturas'],
+[T,'hi.'],[E,'who r u?'],[T,"i'm a new pimodial."],[C,'i made him cause u all are horrible company.....'],[C,'exept u eros.'],[E,'thx'],
+['day','1-4-0'],
+[U,'Sup'],[C,'Wrud?'],[U,'throwing my kids into tarturas. u?'],[C,'?'],[T,'u threw your kids into me?'],[U,'yup.'],
+['note','<b>Tarturas</b> removed <b>Uranus</b> from the chat.'],['note','<b>Gaia</b> added <b>Uranus</b> to the chat.'],
+[U,'bro. not cool.'],
+['day','1-5-0'],
+[T,'man, your kids are fugly.'],[U,'ikr'],[G,'dont say that about our kids uranos.'],[T,'wait those are ur kids gaia? they r verry handsokme'],[G,'bro u suck at spelling. hanksome? verry?'],[T,'im sorry i will be better.'],[C,'wait. i think tarturas likes gaia?'],[E,'AHHHHHHHHHHHHHHHH!!!!!!! I TOTES SHIP THEM!'],[C,'Fr!'],
+[U,'shes already maried. to me.'],[C,'OOOO! TROUBLE IN PARADISE!!!!'],[U,'SHUT UP!'],[E,'TBH, T-man+earth girl is better then Sky guy+Earth girl.'],[E,'and since im the god of first attraction, my word is law. kind of.'],[C,'Dude, imagine being the god of first attraction. like, there will be, like 20 other gods of attraction.'],[E,'dude you r littarely the god of first gods. there will be millions of other gods'],[C,'i suppose.'],
+['day','1-6-0'],
+['note','<b>Chaos</b> added <b>Nyx</b> to the chat.'],
+[C,'this is Nyx evreyone.'],[N,'hello.'],[N,'this is the view from my room.'],
+['pic','<b>Nyx</b> sent a picture of a room painted in black, with a window with black curtians. besides the window, room is bare and cold and unforgiving. through the window is a view of emty and unforgiving space.'],
+[C,'...................................'],[E,'?'],[U,'what?'],[G,'huh?'],[U,'the view is beautiful'],[N,'ikr'],[U,'i was being sarcastic!'],
+['day','1-7-0'],
+[E,'sup dogs?'],[G,'dogs? is that an insult?'],[E,'i was just saying hello.'],[E,'whatsup.'],[U,'the sky. so me.'],[E,'dude i feel so much tension between u 2.'],[G,'thats because uranus threw our kids into tarturas!!!! again!!'],[T,'and they r low-key chopped.'],[N,'low-key? as oppose to high-key?'],[T,'no. as opposed to Thor and Odin.'],[N,'?'],[T,'dont ask.'],
+['day','1-8-0.'],
+[C,'hey party people!'],[E,'bro gaia and sky-guy had more kids. and the big dome didnt kill em.'],[C,'BROSKI.'],[E,'IKR'],[N,'their really large and they r called the titans.'],[C,'as in basball?'],[N,'what is baseball??????'],[C,'i dunno. im tired.'],
+['day','1-9-0'],
+[C,'did u guys see the titan kronos? his beard looks like a black stick superglued to his chin.'],[E,'he is fugly!'],[N,'ikr.'],
+['day','1-10-0'],
+[U,'Kronos is my favorite child and evreything he does is perfect and oh did i mention the kronos is the best.'],[G,'Kronos give your dad his phone back.'],[U,'no can do mom. i killed him.'],[G,'good. i never liked him anyway.'],[N,'but how do u kno his password?'],[U,'i didnt need to. he was doomscroling on his phone when i killed him.'],[E,'Instagram or YouTube?'],[U,'TikTok'],[E,'?'],
+['day','1-11-0'],
+[N,'sorry guys. rebooting my coputer.'],
+['note','<b>Nyx</b> deleted the chat'],
+['end','end of chapter 1'],
+['chap','chapter 2'],
+['day','1-12-0'],
+['name',K,'rulers of the universe','Kronos named the chat <b>rulers of the universe.</b>'],
+[K,'HELLO!'],[A,'tell me u had to much coffee withiut telling me you had to much coffee.'],[R,'cant belive im married to him.'],[P,'he is a little hurt in the head.'],[Ep,'FR.'],[K,'i am right here. hello.'],[O,'guys kronos just litarly ATE HIS KIDS'],[A,'after killing uranus.'],[L,'yikes.'],[K,"I AM YOUR KING AND IF YOU DONT LIKE IT I'LL BASH YOUR SKULL IN!!!"],[A,'sir yes sir!'],[K,'Thats more like it'],[R,'can we get a divorse?'],[R,'PLZZZZZZZZZZZZZZ'],[K,"Divorses havn't been invented yet."],[R,'Ugh.'],[L,'Kronos really sucks.'],
+['note','<b>Kronos</b> blocked <b>Leto</b>, removing himself from the chat'],
+['day','1-13-0'],
+[O,'Hello'],
+['day','1-14-0'],
+['name',L,'titans without kronos/titans happier','Leto renaimed the chat <b>"titans without kronos/titans happier"</b>'],
+[P,'FR'],[L,'ikr.'],[R,'i just fed him a rock.'],[Ep,'????'],[R,'long story.'],
+['day','1-15-0'],
+[A,'guys we have to fight for kronos now.'],[O,'why'],[A,'zeus and some other gods went to war with him.'],[R,'IM SO PROUD OF THEM!'],
+['day','1-17-10'],
+[A,'well. that war didnt go as expected.'],[L,'10 years of war!'],[O,'now we are in tarturas!'],[A,'not me!'],[A,'i get to hold up the sky!'],
+['pic','<b>Atlas</b> sent a selfie of him holding up a twisting jaged rock that resembles the sky. it looks like it hurts. a lot. in one hand he holds up the sky. in the other he holds the phone.',selfie],
+[P,'i get to walk free!'],[L,'same!'],[Ep,"we'll see how long that lasts."],[R,'they are taking away our phones!'],[O,'Hello. I am a gaurd at tarturas prison. for maximized tourcher, we will delete all your texts.'],
+['note','<b>Oceanus</b> deleted the chat'],
+['end','end of chapter 2']];
+let prev='';
+document.getElementById('chat').innerHTML=story.map(([k,a,b,c])=>{
+ let h;
+ if(k==='day')h=`<div class="day">${a}</div>`;
+ else if(k==='name')h=`<div class="note" data-name="${b}">${c||`${a} renamed the chat <b>"${b}"</b>`}</div>`;
+ else if(k==='chap')h=`<h3 id="ch2">${a}</h3>`;
+ else if(k==='end')h=`<div class="end">${a}</div>`;
+ else if(k==='pic')h=`<div class="pic${b?' mine':''}">${b||room}</div><div class="note">${a}</div>`;
+ else if(k==='note')h=`<div class="note">${a}</div>`;
+ else if(k==='add')h=`<div class="note">${a} added <b>${b}</b></div>`;
+ else h=`<div class="msg${k===C||k===A?' me':''}${prev===k?' next':''}"><div class="who">${k}</div>${face(k)}<div class="b">${a}</div></div>`;
+ prev=k;return h}).join('');
+const casts=[[C,G,U,E,T,N],[K,A,R,P,Ep,O,L]],faces=document.getElementById('faces'),ch2=document.getElementById('ch2');let cast=-1;
+const el=document.getElementById('name'),names=[...document.querySelectorAll('[data-name]')];
+const sync=()=>{
+ const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+ let n='primordial gods';
+ for(const x of names)if(end||x.getBoundingClientRect().top<innerHeight*.55)n=x.dataset.name;
+ if(el.textContent!==n)el.textContent=n;
+ const c=+(end||ch2.getBoundingClientRect().top<innerHeight*.55);
+ if(c!==cast){cast=c;faces.innerHTML=casts[c].map(face).join('')}};
+addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync();
+}
+</script>
+</body>
+</html>
