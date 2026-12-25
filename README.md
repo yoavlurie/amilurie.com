@@ -22,7 +22,7 @@ It is listed on the Writing page (`writing.html`). New stories get a card there,
 
 ### Adding a chapter
 
-The whole story is the `story` array in the script at the bottom of the page. Each entry is one row of the chat. Add new rows before the closing `];`, after `['end','end of chapter 2']`.
+The whole story is the `story` array in the script at the bottom of the page. Each entry is one row of the chat. Add new rows at the end, before the closing `];`.
 
 | Entry | What it shows |
 | --- | --- |
@@ -33,6 +33,7 @@ The whole story is the `story` array in the script at the bottom of the page. Ea
 | `['add',C,'Tarturas']` | "Chaos added Tarturas". |
 | `['pic','caption',drawing]` | A picture with a caption. `drawing` is an SVG string like `selfie`. Left out, it shows Nyx's room. |
 | `['chap','chapter 3']` | A chapter heading. |
+| `['dm','Uranus and Kronos.','Uranus and Kronos']` | The heading of a private chat, then the name the sticky header shows. From here on, Kronos's messages are blue. If a chapter follows, set `dm=false` in the `chap` branch of the script. |
 | `['end','end of chapter 3']` | The closing line of a chapter. |
 
 A new chapter usually looks like this:
@@ -48,7 +49,7 @@ A new chapter usually looks like this:
 Three more things a new chapter needs:
 
 1. **New characters.** Give each one a drawing in the `art` object (a 100 by 100 SVG) and a short name in the `const C='Chaos',...` line.
-2. **Header faces.** The faces in the sticky header come from `casts`, one list per chapter. Add a list for the new chapter. The switch itself is written for two chapters (`id="ch2"` on the heading and the `ch2` check in `sync`), so a third chapter needs that code extended to give each `chap` heading its own id and pick the last one scrolled past.
+2. **Header faces.** The faces in the sticky header come from `casts`, one list per chapter. Add a list for each new `chap` or `dm` heading, in order. The switch counts the `h3` headings scrolled past, so no other code changes.
 3. **Blue bubbles.** Messages from Chaos and Atlas sit on the right in blue (`k===C||k===A` in the script). Add the new chapter's narrator there if it should have one.
 
 After adding a chapter, scroll the page top to bottom and check that the header name and faces change where they should.
