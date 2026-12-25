@@ -27,7 +27,7 @@ There are no chapters. The story runs on one clock, by date, across every chat.
 - A reader starts on `1-1-0` and the list shows only the chats that exist by then.
 - Reaching the end of a chat and staying a moment counts as reading it. Once the current date has been read in every chat it happens in, the next date unlocks.
 - A new day in the open chat fades in below. New texts in another chat show as a "new texts" card at the bottom, and as a blue dot in the list. A chat joins the list on the date of its first text.
-- Progress is kept in the browser (`localStorage`, key `greek-gods-time`), so a refresh keeps the reader's place. "Start over" on the list clears it.
+- Progress is kept in the browser (`localStorage`, key `greek-gods-time`), so a refresh keeps the reader's place. It is saved by date, so new dates can be added anywhere without moving anyone. "Start over" on the list clears it.
 
 ### Adding to the story
 
@@ -51,7 +51,7 @@ Kinds of row:
 | `['note','<b>Leto</b> left the chat']` | A grey system line. |
 | `['name',K,'new chat name']` | Renames the chat. The sticky header switches to this name as it scrolls past, and the list shows the latest one. An optional fourth item replaces the default "renamed the chat" wording. |
 | `['add',C,'Tarturas']` | "Chaos added Tarturas". |
-| `['pic','caption',drawing]` | A picture with a caption. `drawing` is an SVG string like `selfie`. Left out, it shows Nyx's room. |
+| `['pic','caption',drawing]` | A picture with a caption. `drawing` is an SVG string like `selfie`, or a list of them, like `war`, for a photo album. Left out, it shows Nyx's room. Start the caption with the sender's name in `<b>`: if that is the chat's `me`, the picture goes on the right. |
 
 To carry on an existing chat, add a `day` and its rows to the end of that chat's `rows`:
 
@@ -68,7 +68,7 @@ A new chat is a new object. It shows up in the list when the reader reaches its 
 [Z,'first message']]}
 ```
 
-Dates are read as three numbers with the year last, and sorted by year first, so `1-17-10` comes after `1-15-0`. Every chat must start with a `day`, and the days inside one chat must be in order.
+Dates are read as three numbers with the year last, and sorted by year first, so `1-17-10` comes after `1-15-0`. Every chat must start with a `day`, and the days inside one chat must be in order. A slip in the year breaks this: in the 6 Peoples notes, `1-21-0` and `1-25-0` came after `1-20-10` and `1-24-10`, so they are in the story as `1-21-10` and `1-25-10`.
 
 New characters each need a drawing in the `art` object (a 100 by 100 SVG) and a short name in the `const C='Chaos',...` line.
 
