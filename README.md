@@ -20,14 +20,23 @@ The page has `noindex` and is not in any sitemap.
 
 It is listed on the Writing page (`writing.html`). New stories get a card there, not on the games page.
 
-### Adding a chapter
+### How it reads
 
-The page opens on a list of chats, like a phone's Messages app. Each chat is one object in the `chats` array in the script at the bottom of the page, in reading order. The list row, the "next chat" button and the link (`/greek-gods#chapter-3`) are all built from it.
+There are no chapters. The story runs on one clock, by date, across every chat.
+
+- A reader starts on `1-1-0` and the list shows only the chats that exist by then.
+- Reaching the end of a chat and staying a moment counts as reading it. Once the current date has been read in every chat it happens in, the next date unlocks.
+- A new day in the open chat fades in below. New texts in another chat show as a "new texts" card at the bottom, and as a blue dot in the list. A chat joins the list on the date of its first text.
+- Progress is kept in the browser (`localStorage`, key `greek-gods-time`), so a refresh keeps the reader's place. "Start over" on the list clears it.
+
+### Adding to the story
+
+Each chat is one object in the `chats` array in the script at the bottom of the page. The list row, the "new texts" card and the link (`/greek-gods#uranus-and-kronos`) are all built from it. The order of the array doesn't matter: the dates decide when things appear.
 
 | Field | What it is |
 | --- | --- |
 | `id` | The link after the `#`. Don't change one that has been shared. |
-| `label` | "chapter 3", or "private chat" for a one-to-one chat. |
+| `label` | "group chat" or "private chat". |
 | `start` | The chat's name before anyone renames it. |
 | `faces` | Who is in the chat, for the header and the list. |
 | `me` | Whose messages are blue, on the right. |
@@ -37,23 +46,30 @@ Kinds of row:
 
 | Entry | What it shows |
 | --- | --- |
+| `['day','1-12-0']` | A date line. **Everything up to the next `day` appears together on that date.** The same date in two chats means both must be read before the next date unlocks. A new year (the last number) gets a bigger gap. |
 | `[K,'HELLO!']` | A message from a character. `K` is one of the short names defined in the `const C='Chaos',...` line. |
-| `['day','1-12-0']` | A date line. The header shows the current one. A new year (the last number) gets a bigger gap. |
 | `['note','<b>Leto</b> left the chat']` | A grey system line. |
-| `['name',K,'new chat name']` | Renames the chat. The sticky header switches to this name as it scrolls past, and the list shows the last one. An optional fourth item replaces the default "renamed the chat" wording. |
+| `['name',K,'new chat name']` | Renames the chat. The sticky header switches to this name as it scrolls past, and the list shows the latest one. An optional fourth item replaces the default "renamed the chat" wording. |
 | `['add',C,'Tarturas']` | "Chaos added Tarturas". |
 | `['pic','caption',drawing]` | A picture with a caption. `drawing` is an SVG string like `selfie`. Left out, it shows Nyx's room. |
-| `['end','end of chapter 3']` | The closing line of a chapter. |
 
-A new chapter usually looks like this:
+To carry on an existing chat, add a `day` and its rows to the end of that chat's `rows`:
 
 ```js
-{id:'chapter-3',label:'chapter 3',start:'olympians',faces:[Z,K],me:Z,rows:[
-['day','2-1-0'],
-[Z,'first message'],
-['end','end of chapter 3']]}
+['day','1-18-0'],
+[P,'first message'],[L,'second message']
 ```
+
+A new chat is a new object. It shows up in the list when the reader reaches its first date:
+
+```js
+{id:'olympians',label:'group chat',start:'olympians',faces:[Z,H],me:Z,rows:[
+['day','2-1-0'],
+[Z,'first message']]}
+```
+
+Dates are read as three numbers with the year last, and sorted by year first, so `1-17-10` comes after `1-15-0`. Every chat must start with a `day`, and the days inside one chat must be in order.
 
 New characters each need a drawing in the `art` object (a 100 by 100 SVG) and a short name in the `const C='Chaos',...` line.
 
-After adding a chapter, open it from the list, scroll to the bottom and check that the header name and date change where they should.
+After adding to the story, press "start over" and read it through to the end, checking that each date unlocks in turn and that the header name and date change where they should.
