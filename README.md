@@ -22,34 +22,38 @@ It is listed on the Writing page (`writing.html`). New stories get a card there,
 
 ### Adding a chapter
 
-The whole story is the `story` array in the script at the bottom of the page. Each entry is one row of the chat. Add new rows at the end, before the closing `];`.
+The page opens on a list of chats, like a phone's Messages app. Each chat is one object in the `chats` array in the script at the bottom of the page, in reading order. The list row, the "next chat" button and the link (`/greek-gods#chapter-3`) are all built from it.
+
+| Field | What it is |
+| --- | --- |
+| `id` | The link after the `#`. Don't change one that has been shared. |
+| `label` | "chapter 3", or "private chat" for a one-to-one chat. |
+| `start` | The chat's name before anyone renames it. |
+| `faces` | Who is in the chat, for the header and the list. |
+| `me` | Whose messages are blue, on the right. |
+| `rows` | The story, one entry per line of the chat. |
+
+Kinds of row:
 
 | Entry | What it shows |
 | --- | --- |
 | `[K,'HELLO!']` | A message from a character. `K` is one of the short names defined in the `const C='Chaos',...` line. |
-| `['day','1-12-0']` | A date line. |
+| `['day','1-12-0']` | A date line. The header shows the current one. A new year (the last number) gets a bigger gap. |
 | `['note','<b>Leto</b> left the chat']` | A grey system line. |
-| `['name',K,'new chat name']` | Renames the chat. The sticky header switches to this name as it scrolls past. An optional fourth item replaces the default "renamed the chat" wording. |
+| `['name',K,'new chat name']` | Renames the chat. The sticky header switches to this name as it scrolls past, and the list shows the last one. An optional fourth item replaces the default "renamed the chat" wording. |
 | `['add',C,'Tarturas']` | "Chaos added Tarturas". |
 | `['pic','caption',drawing]` | A picture with a caption. `drawing` is an SVG string like `selfie`. Left out, it shows Nyx's room. |
-| `['chap','chapter 3']` | A chapter heading. |
-| `['dm','Uranus and Kronos.','Uranus and Kronos']` | The heading of a private chat, then the name the sticky header shows. From here on, Kronos's messages are blue. If a chapter follows, set `dm=false` in the `chap` branch of the script. |
 | `['end','end of chapter 3']` | The closing line of a chapter. |
 
 A new chapter usually looks like this:
 
 ```js
-['chap','chapter 3'],
+{id:'chapter-3',label:'chapter 3',start:'olympians',faces:[Z,K],me:Z,rows:[
 ['day','2-1-0'],
-['name',Z,'olympians'],
 [Z,'first message'],
-['end','end of chapter 3']
+['end','end of chapter 3']]}
 ```
 
-Three more things a new chapter needs:
+New characters each need a drawing in the `art` object (a 100 by 100 SVG) and a short name in the `const C='Chaos',...` line.
 
-1. **New characters.** Give each one a drawing in the `art` object (a 100 by 100 SVG) and a short name in the `const C='Chaos',...` line.
-2. **Header faces.** The faces in the sticky header come from `casts`, one list per chapter. Add a list for each new `chap` or `dm` heading, in order. The switch counts the `h3` headings scrolled past, so no other code changes.
-3. **Blue bubbles.** Messages from Chaos and Atlas sit on the right in blue (`k===C||k===A` in the script). Add the new chapter's narrator there if it should have one.
-
-After adding a chapter, scroll the page top to bottom and check that the header name and faces change where they should.
+After adding a chapter, open it from the list, scroll to the bottom and check that the header name and date change where they should.

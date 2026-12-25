@@ -23,13 +23,30 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 header,main{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bar);border-bottom:1px solid var(--line);padding-block:10px;text-align:center}
 .faces{display:flex;justify-content:center}
-.faces svg{width:42px;height:42px;margin-inline:-5px;border-radius:50%;box-shadow:0 0 0 2px var(--bar)}
+.faces svg{width:min(42px,11vw);height:min(42px,11vw);margin-inline:-5px;border-radius:50%;box-shadow:0 0 0 2px var(--bar)}
 #name{font-size:15px;font-weight:600;margin-top:6px}
+#date{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
+.to{display:grid;place-items:center start;height:44px;color:var(--blue)}.to svg{width:12px;height:20px}
+#list{margin-top:26px}
+.row{display:grid;grid-template-columns:60px minmax(0,1fr) 8px;gap:12px;align-items:center;padding:14px 0;color:inherit;text-decoration:none}
+#list .row{border-top:1px solid var(--line)}#list .row:last-child{border-bottom:1px solid var(--line)}
+.row:hover b{color:var(--blue)}
+.group{display:grid;grid-template-columns:27px 27px;gap:2px;place-content:center;width:60px;height:60px}
+.group svg{display:block;width:27px;height:27px;border-radius:50%}
+.two{position:relative}.two svg{position:absolute;width:38px;height:38px;top:2px;left:2px}.two svg+svg{top:20px;left:20px;box-shadow:0 0 0 2px var(--bg)}
+.info>*{display:block}.info .top{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.info b{font-weight:600;margin:2px 0;overflow-wrap:anywhere}.line{font-size:15px;color:var(--sub)}
+.go{width:8px;height:14px;color:var(--sub)}
+#after{margin-top:32px}#after p{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--sub)}#after .row{background:var(--grey);border-radius:20px;padding:14px}#after .two svg+svg{box-shadow:0 0 0 2px var(--grey)}
+.all{display:grid;place-items:center;min-height:48px;border-radius:24px;background:var(--grey);color:inherit;font-weight:600;text-decoration:none}
+.row:focus-visible,.to:focus-visible,.all:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
 main{padding-block:22px 40px}
 h1{font-size:32px;line-height:1.05;margin:0;text-align:center;letter-spacing:-.02em}
-h2{font-size:17px;font-weight:500;color:var(--sub);margin:6px 0 0;text-align:center}
+h2{font-size:32px;line-height:1.05;letter-spacing:-.02em;text-align:center;margin:0}
+h1:focus,h2:focus{outline:0}
 .day,.note{text-align:center;color:var(--sub);font-size:13px}
-.day{font-weight:600;margin:30px 0 14px}
+.day{font-weight:600;margin:30px 0 14px}.day.leap{margin-top:120px}
 .note{margin:12px 0}
 .note b{color:var(--ink);font-weight:600}
 .msg{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:8px;margin-top:12px;align-items:end}
@@ -45,15 +62,17 @@ h2{font-size:17px;font-weight:500;color:var(--sub);margin:6px 0 0;text-align:cen
 .end{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);text-align:center;font-size:22px;font-weight:700}
 .by{margin:10px 0 0;text-align:center;font-weight:600}
 .pic.mine{margin:4px 44px 0 auto}.pic svg+svg{margin-top:6px}
-h3{font-size:32px;line-height:1.05;letter-spacing:-.02em;text-align:center;margin:72px 0 0}
 .next{margin-top:3px}.next .who,.next svg{display:none}
 .back{display:block;width:fit-content;margin:0 auto 16px;padding:4px 8px;font-size:13px;font-weight:600;color:var(--sub);text-decoration:none;border-radius:8px}
 .back:hover{color:var(--ink)}.back:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </style>
 </head>
 <body>
-<header><div class="in"><div class="faces" id="faces"></div><div id="name" aria-live="off">primordial gods</div></div></header>
-<main><div class="in"><a class="back" href="/writing.html">← Ami's writing</a><h1>greek mythology texting</h1><h2>primordial gods</h2><p class="by">By Ami Lurie</p><div id="chat"></div></div></main>
+<header id="bar" hidden><div class="in bar"><a class="to" href="#chats" aria-label="All chats"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div><div class="faces" id="faces"></div><div id="name"></div><div id="date"></div></div></div></header>
+<main><div class="in">
+<section id="inbox"><a class="back" href="/writing.html">← Ami's writing</a><h1 id="home" tabindex="-1">greek mythology texting</h1><p class="by">By Ami Lurie</p><nav id="list" aria-label="Chats"></nav></section>
+<section id="thread" hidden><h2 id="title" tabindex="-1"></h2><div id="chat"></div><div id="after"></div></section>
+</div></main>
 <script>
 {
 const eyes=(y,c='#fff')=>`<g fill="${c}"><circle cx="38" cy="${y}" r="7"/><circle cx="62" cy="${y}" r="7"/></g><g fill="#111"><circle cx="39" cy="${y+1}" r="3.5"/><circle cx="63" cy="${y+1}" r="3.5"/></g>`;
@@ -84,7 +103,8 @@ const photos=[
 `<svg viewBox="0 0 300 220" role="img" aria-label="Kronos takes a grinning selfie with a scythe while Uranus stares at his phone behind him"><rect width="300" height="220" fill="#1c2a5c"/><path d="M0 176H300V220H0Z" fill="#131c40"/><circle cx="82" cy="150" r="74" fill="#2f4a94"/><g transform="translate(12 46) scale(1.35)">${bare(U)}</g><rect x="66" y="150" width="34" height="54" rx="6" fill="#0b0d18"/><rect x="62" y="146" width="42" height="7" rx="3" fill="#9fe6ff"/><circle cx="63" cy="180" r="9" fill="#dcebff"/><circle cx="103" cy="180" r="9" fill="#dcebff"/><path d="M176 220L162 14" stroke="#7a4a28" stroke-width="8" stroke-linecap="round"/><path d="M164 16Q96-8 40 44 104 22 166 38Z" fill="#cfd6e0"/><path d="M164 16Q96-8 40 44 104 8 165 25Z" fill="#fff"/><path d="M156 220Q164 176 224 174T300 214V220Z" fill="#8c1c2b"/><g transform="translate(152 40) scale(1.45)">${bare(K)}<path d="M37 61H63Q61 75 50 75T37 61Z" fill="#fff" stroke="#111" stroke-width="2"/></g><circle cx="172" cy="170" r="12" fill="#d9a077"/><path d="M262 220L278 176 300 170V220Z" fill="#d9a077"/></svg>`,
 `<svg viewBox="0 0 300 220" role="img" aria-label="A drop of golden ichor falls into the sea, where pink foam swirls around something glowing underwater"><defs><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d8fae"/><stop offset="1" stop-color="#0a3a66"/></linearGradient></defs><rect width="300" height="220" fill="#ffd9b8"/><circle cx="236" cy="44" r="20" fill="#fff1d6"/><path d="M0 90Q38 78 76 90T150 90 226 90 300 90V220H0Z" fill="url(#deep)"/><g fill="#ff9ec4"><circle cx="106" cy="92" r="13"/><circle cx="128" cy="97" r="15"/><circle cx="152" cy="98" r="17"/><circle cx="176" cy="96" r="14"/><circle cx="196" cy="91" r="11"/></g><g fill="#ffd3e4"><circle cx="118" cy="88" r="8"/><circle cx="144" cy="90" r="9"/><circle cx="168" cy="88" r="8"/></g><circle cx="150" cy="168" r="46" fill="#ff9ec4" opacity=".35"/><circle cx="150" cy="168" r="32" fill="#ffd88a" opacity=".55"/><path d="M150 190L120 164Q120 146 134 148 138 136 150 140 162 136 166 148 180 146 180 164Z" fill="#fff0d0"/><path d="M150 190L134 150M150 190V141M150 190L166 150" stroke="#f08cb4" stroke-width="3"/><path d="M150 112Q172 122 152 130T150 138M126 110Q104 134 112 160M174 110Q198 134 188 160" stroke="#ffc928" stroke-width="4" fill="none" stroke-linecap="round"/>${gold(150,46,1.25)}</svg>`,
 `<svg viewBox="0 0 300 220" role="img" aria-label="Bat-winged creatures with fiery whips in a barren forest, one flying, one standing and one halfway out of the ground"><rect width="300" height="220" fill="#b98a6a"/><path d="M0 150Q80 128 150 146T300 138V220H0Z" fill="#8a5f4a"/><g stroke="#35231f" fill="none" stroke-linecap="round"><path d="M22 180L28 20M27 74L4 44M26 96L56 60M46 72L46 50M282 176L272 14M276 78L298 46M277 100L250 70M258 78L262 56" stroke-width="9"/><path d="M130 150L134 66M133 96L118 78M132 108L148 88" stroke-width="5"/></g><g>${fury(24,4,1.05)}</g>${fury(204,132,.8)}<path d="M0 188Q60 172 130 186T236 190Q262 182 300 192V220H0Z" fill="#4d322a"/><path d="M200 194Q212 178 224 190 238 178 250 190 266 178 280 196L270 206H208Z" fill="#6b473a"/>${fury(136,98,1)}<path d="M160 196Q172 184 184 192 198 182 212 198Z" fill="#6b473a"/>${gold(76,192,.7)}<path d="M58 206Q76 198 96 206 76 214 58 206Z" fill="#ffc928"/><path d="M62 188q-7-8 0-15M92 188q7-8 0-15" stroke="#fff3d8" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`].join('');
-const story=[
+const chats=[
+{id:'chapter-1',label:'chapter 1',start:'primordial gods',faces:[C,G,U,E,T,N],me:C,rows:[
 ['day','1-1-0'],
 [C,'guys i was bord so i made this gc'],[G,'it is bored not bord. also what is a gc?'],[U,'group chat.'],[G,'Oh............'],[G,'what is this anyway?'],[E,"it's called texting."],[C,'and alzo spelling mistacs are aura'],[E,'IKR.'],[G,'what is Ikr?'],[U,'i know right.'],[G,'oh............'],
 ['day','1-2-0'],
@@ -116,8 +136,8 @@ const story=[
 ['day','1-11-0'],
 [N,'sorry guys. rebooting my coputer.'],
 ['note','<b>Nyx</b> deleted the chat'],
-['end','end of chapter 1'],
-['chap','chapter 2'],
+['end','end of chapter 1']]},
+{id:'chapter-2',label:'chapter 2',start:'rulers of the universe',faces:[K,A,R,P,Ep,O,L],me:A,rows:[
 ['day','1-12-0'],
 ['name',K,'rulers of the universe','Kronos named the chat <b>rulers of the universe.</b>'],
 [K,'HELLO!'],[A,'tell me u had to much coffee withiut telling me you had to much coffee.'],[R,'cant belive im married to him.'],[P,'he is a little hurt in the head.'],[Ep,'FR.'],[K,'i am right here. hello.'],[O,'guys kronos just litarly ATE HIS KIDS'],[A,'after killing uranus.'],[L,'yikes.'],[K,"I AM YOUR KING AND IF YOU DONT LIKE IT I'LL BASH YOUR SKULL IN!!!"],[A,'sir yes sir!'],[K,'Thats more like it'],[R,'can we get a divorse?'],[R,'PLZZZZZZZZZZZZZZ'],[K,"Divorses havn't been invented yet."],[R,'Ugh.'],[L,'Kronos really sucks.'],
@@ -134,8 +154,8 @@ const story=[
 ['pic','<b>Atlas</b> sent a selfie of him holding up a twisting jaged rock that resembles the sky. it looks like it hurts. a lot. in one hand he holds up the sky. in the other he holds the phone.',selfie],
 [P,'i get to walk free!'],[L,'same!'],[Ep,"we'll see how long that lasts."],[R,'they are taking away our phones!'],[O,'Hello. I am a gaurd at tarturas prison. for maximized tourcher, we will delete all your texts.'],
 ['note','<b>Oceanus</b> deleted the chat'],
-['end','end of chapter 2'],
-['dm','Uranus and Kronos.','Uranus and Kronos'],
+['end','end of chapter 2']]},
+{id:'uranus-and-kronos',label:'private chat',start:'Uranus and Kronos',faces:[U,K],me:K,rows:[
 ['day','1-8-0'],
 [K,'hi pops.'],[U,'WAT DO YA WANT?!?!'],
 ['day','1-9-0'],
@@ -144,30 +164,50 @@ const story=[
 [K,'DAD GUESS WHAT?'],[K,'Dad.'],[K,'dont ghost me!'],[K,'DAD I KILLED U!'],[K,'SUCKER!'],[K,'dad.'],[K,'DAAAAAAD'],[K,'Dad.'],[K,'dad, i get that u might be angry that i killed u but thats no reason for u to ghost me.'],[K,'Dad.'],[K,'these r the photos i took to remember killing u.'],
 ['pic','<b>Kronos</b> sent 3 photos. the first is of uranus doomscrolling on his phone while kronos holds a syth ready to kill. although it seems at the last second he decided he was going to take a selfie, so he pulled out his phone and took a quick selfie. the second photo is a drop of golden ichor (Blood of the gods) falling into the sea. it is mixing with pink sea fam and creating something underwater. the third is a barren ugly forest. in the forest are two creatures. they vaugly resemble humans, but they have large batlike wings and claws. they both hold fiery whips. one is in the air and one looks like it just came out of the ground. there is a drop of golden ichor sizzling on the ground, Another of the creatures is only halfway out of the ground.',photos],
 [K,'Dad i know ur dead but talk to me!'],[K,'wait. i just put somthing together.'],
-['note','<b>Kronos</b> deteted the chat.']];
-let prev='',dm=false;
-document.getElementById('chat').innerHTML=story.map(([k,a,b,c])=>{
+['note','<b>Kronos</b> deteted the chat.']]}];
+const $=id=>document.getElementById(id);
+const render=(rows,me)=>{let prev='',years='';return rows.map(([k,a,b,c])=>{
  let h;
- if(k==='day')h=`<div class="day">${a}</div>`;
+ if(k==='day'){const y=parseInt(a.split('-')[2]);h=`<div class="day${years!==''&&y!==years?' leap':''}" data-day="${a.replace(/\.$/,'')}">${a}</div>`;years=y}
  else if(k==='name')h=`<div class="note" data-name="${b}">${c||`${a} renamed the chat <b>"${b}"</b>`}</div>`;
- else if(k==='dm'){dm=true;h=`<h3 data-name="${b}">${a}</h3>`}
- else if(k==='chap')h=`<h3 id="ch2">${a}</h3>`;
  else if(k==='end')h=`<div class="end">${a}</div>`;
  else if(k==='pic')h=`<div class="pic${b?' mine':''}">${b||room}</div><div class="note">${a}</div>`;
  else if(k==='note')h=`<div class="note">${a}</div>`;
  else if(k==='add')h=`<div class="note">${a} added <b>${b}</b></div>`;
- else h=`<div class="msg${k===C||k===A||(dm&&k===K)?' me':''}${prev===k?' next':''}"><div class="who">${k}</div>${face(k)}<div class="b">${a}</div></div>`;
- prev=k;return h}).join('');
-const casts=[[C,G,U,E,T,N],[K,A,R,P,Ep,O,L],[U,K]],faces=document.getElementById('faces'),heads=[...document.querySelectorAll('h3')];let cast=-1;
-const el=document.getElementById('name'),names=[...document.querySelectorAll('[data-name]')];
+ else h=`<div class="msg${k===me?' me':''}${prev===k?' next':''}"><div class="who">${k}</div>${face(k)}<div class="b">${a}</div></div>`;
+ prev=k;return h}).join('')};
+// Inbox row: the chat's last name, last day and last line, worked out from its rows
+const last=(c,f)=>c.rows.filter(f).pop();
+const row=c=>{
+ const l=last(c,([k])=>!['day','end','pic'].includes(k)),nm=last(c,([k])=>k==='name');
+ const line=l[0]==='note'?l[1].replace(/<[^>]+>/g,''):`${l[0]}: ${l[1]}`;
+ return `<a class="row" href="#${c.id}"><span class="group${c.faces.length<3?' two':''}">${c.faces.slice(0,4).map(face).join('')}</span><span class="info"><span class="top"><span>${c.label}</span><span>${last(c,([k])=>k==='day')[1].replace(/\.$/,'')}</span></span><b>${nm?nm[2]:c.start}</b><span class="line">${line}</span></span><svg class="go" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`};
+$('list').innerHTML=chats.map(row).join('');
+let cur=null,days=[],names=[],fresh=false;const pos={};
 const sync=()=>{
+ pos[cur?cur.id:'']=scrollY;
+ if(!cur)return;
  const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
- let n='primordial gods';
- for(const x of names)if(end||x.getBoundingClientRect().top<innerHeight*.55)n=x.dataset.name;
- if(el.textContent!==n)el.textContent=n;
- const c=heads.filter(x=>end||x.getBoundingClientRect().top<innerHeight*.55).length;
- if(c!==cast){cast=c;faces.innerHTML=casts[c].map(face).join('')}};
-addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync();
+ const at=(xs,k,first,y)=>{let v=first;for(const x of xs)if(end||x.getBoundingClientRect().top<y)v=x.dataset[k];return v};
+ const n=at(names,'name',cur.start,innerHeight*.55),d=at(days,'day',days[0].dataset.day,170);
+ if($('name').textContent!==n)$('name').textContent=n;
+ if($('date').textContent!==d)$('date').textContent=d};
+const route=()=>{
+ const id=location.hash.slice(1),i=chats.findIndex(c=>c.id===id),c=chats[i]||null,to=fresh?0:pos[c?id:'']||0,moved=cur!==c;
+ cur=c;fresh=false;
+ $('inbox').hidden=!!c;$('thread').hidden=$('bar').hidden=!c;
+ if(c){
+  $('faces').innerHTML=c.faces.map(face).join('');
+  $('title').textContent=c.label==='private chat'?c.start:c.label;
+  $('chat').innerHTML=render(c.rows,c.me);
+  $('after').innerHTML=chats[i+1]?`<p>next chat</p>${row(chats[i+1])}`:'<a class="all" href="#chats">all chats</a>';
+  days=[...$('chat').querySelectorAll('[data-day]')];names=[...$('chat').querySelectorAll('[data-name]')];
+ }
+ if(moved)(c?$('title'):$('home')).focus({preventScroll:true});
+ scrollTo(0,to);sync()};
+document.addEventListener('click',e=>{if(e.target.closest('.row'))fresh=true});
+try{history.scrollRestoration='manual'}catch{}
+addEventListener('hashchange',route);addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);route();
 }
 </script>
 </body>
