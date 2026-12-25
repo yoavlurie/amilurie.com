@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keeper of the Lost Cities Sim</title>
+<meta name="description" content="A choose-your-path Keeper of the Lost Cities fan game designed by Ami. Start Foxfire, find your ability, survive Exillium, and face the Council.">
+<style>
+  :root {
+    --gold: #f5c96a;
+    --gold-deep: #c9953a;
+    --teal: #43e0cf;
+    --teal-deep: #159c92;
+    --text: #eef1ff;
+    --muted: #a9b0d6;
+    --panel: rgba(18, 24, 66, 0.78);
+    --line: rgba(245, 201, 106, 0.32);
+    --good: #6ee7a0;
+    --bad: #ff7a8a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    color: var(--text);
+    background: radial-gradient(ellipse at 50% -10%, #28317a 0%, #111748 40%, #070a24 75%, #03040f 100%) fixed;
+    background-color: #070a24;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body::before, body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  }
+  body::before {
+    background-image:
+      radial-gradient(1.6px 1.6px at 12% 18%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 37% 72%, #fff, transparent),
+      radial-gradient(1.8px 1.8px at 64% 34%, #ffe9b0, transparent),
+      radial-gradient(1.1px 1.1px at 82% 81%, #fff, transparent),
+      radial-gradient(1.4px 1.4px at 90% 12%, #bff7ff, transparent),
+      radial-gradient(1px 1px at 50% 50%, #fff, transparent);
+    background-size: 260px 260px;
+    opacity: 0.75;
+    animation: twinkle 5s ease-in-out infinite alternate;
+  }
+  body::after {
+    background-image:
+      radial-gradient(1.2px 1.2px at 25% 40%, #fff, transparent),
+      radial-gradient(2px 2px at 70% 60%, #ffe9b0, transparent),
+      radial-gradient(1px 1px at 45% 85%, #bff7ff, transparent),
+      radial-gradient(1.3px 1.3px at 8% 90%, #fff, transparent);
+    background-size: 410px 410px;
+    opacity: 0.5;
+    animation: twinkle 7s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes twinkle { from { opacity: 0.35; } to { opacity: 0.85; } }
+
+  /* ---------- Top bar ---------- */
+  #top {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px; padding-top: max(10px, env(safe-area-inset-top));
+    background: rgba(5, 7, 26, 0.86);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  #who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
+  #who .pname { font-family: Georgia, "Palatino Linotype", serif; font-size: 18px; color: var(--gold); font-weight: 700; margin-right: 4px; }
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    background: rgba(67, 224, 207, 0.13); color: var(--teal); border: 1px solid rgba(67, 224, 207, 0.35);
+    white-space: nowrap;
+  }
+  .badge.fam { background: rgba(245, 201, 106, 0.12); color: var(--gold); border-color: var(--line); }
+  .badge.flag-ns { background: rgba(255, 90, 110, 0.15); color: #ff9aa8; border-color: rgba(255, 90, 110, 0.4); }
+  .badge.flag-bs { background: rgba(255, 255, 255, 0.1); color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+  .badge.school { background: rgba(178, 141, 255, 0.14); color: #cdb6ff; border-color: rgba(178, 141, 255, 0.4); }
+  #addBtn {
+    flex: none; border: 1px solid var(--gold); background: rgba(245, 201, 106, 0.1); color: var(--gold);
+    font: inherit; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+    min-height: 40px;
+  }
+  #addBtn:hover { background: rgba(245, 201, 106, 0.22); }
+
+  /* ---------- Main card ---------- */
+  #main { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 18px 16px 170px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 24px 22px;
+    box-shadow: 0 0 40px rgba(67, 224, 207, 0.08), 0 10px 40px rgba(0, 0, 0, 0.4);
+    animation: rise 0.35s ease-out;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .card h2 {
+    margin: 0 0 12px; font-family: Georgia, "Palatino Linotype", serif; font-size: 26px; line-height: 1.25;
+    color: var(--gold); text-shadow: 0 0 18px rgba(245, 201, 106, 0.35);
+  }
+  .card .sub { color: var(--muted); font-size: 14px; margin: -6px 0 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .text p { margin: 0 0 12px; }
+  .text p:last-child { margin-bottom: 0; }
+  .nm { color: var(--teal); font-weight: 700; }
+  .good { color: var(--good); font-weight: 700; }
+  .bad { color: var(--bad); font-weight: 700; }
+  .delta {
+    margin-top: 16px; padding: 9px 14px; border-radius: 14px; font-size: 15px;
+    background: rgba(67, 224, 207, 0.1); border: 1px solid rgba(67, 224, 207, 0.28); color: var(--teal);
+  }
+  .delta b { color: var(--text); font-weight: 600; margin-right: 4px; }
+  .note { margin-top: 10px; font-size: 14px; color: var(--gold); }
+  ul.skills { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; }
+  ul.skills li { padding: 6px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); font-size: 15px; }
+
+  .choices { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+  .choice {
+    display: block; width: 100%; min-height: 58px; padding: 14px 22px;
+    border: none; border-radius: 999px; cursor: pointer;
+    font: inherit; font-size: 18px; font-weight: 700; text-align: center; color: #06231f;
+    background: linear-gradient(180deg, #6ff0e0 0%, var(--teal) 55%, var(--teal-deep) 100%);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15) inset, 0 6px 18px rgba(67, 224, 207, 0.25);
+    transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+  }
+  .choice:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25) inset, 0 8px 24px rgba(67, 224, 207, 0.4); }
+  .choice:active { transform: translateY(1px); }
+  .choice.gold { color: #2b1a00; background: linear-gradient(180deg, #ffe29a 0%, var(--gold) 55%, var(--gold-deep) 100%); box-shadow: 0 6px 18px rgba(245, 201, 106, 0.3); }
+  .choice:disabled { cursor: default; transform: none; }
+  .choice.quiz { text-align: left; display: flex; align-items: center; gap: 14px; border-radius: 22px; }
+  .choice.quiz .letter {
+    flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(6, 35, 31, 0.18); font-size: 16px;
+  }
+  .choice.quiz.x { opacity: 0.35; text-decoration: line-through; filter: grayscale(1); }
+  .choice.quiz.right { background: linear-gradient(180deg, #a6f5c5, var(--good)); color: #06301a; }
+  .choice.quiz.wrong { background: linear-gradient(180deg, #ffb3bd, var(--bad)); color: #3b0710; }
+  .choice.quiz.dim { opacity: 0.45; }
+  .feedback { margin-top: 16px; font-size: 20px; font-weight: 800; }
+  .qnum { color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+  .hint { font-size: 14px; color: var(--gold); margin-bottom: 8px; }
+
+  /* ---------- Start screen ---------- */
+  .title-big {
+    text-align: center; font-family: Georgia, "Palatino Linotype", serif; font-size: clamp(30px, 8vw, 46px); line-height: 1.1;
+    margin: 6px 0 4px; color: var(--gold); text-shadow: 0 0 24px rgba(245, 201, 106, 0.5);
+  }
+  .tagline { text-align: center; color: var(--teal); margin: 0 0 22px; font-size: 16px; letter-spacing: 0.04em; }
+  label.field { display: block; margin-bottom: 14px; font-size: 15px; color: var(--muted); }
+  label.field input, label.field select {
+    display: block; width: 100%; margin-top: 6px; padding: 14px 16px; border-radius: 16px;
+    border: 1px solid var(--line); background: rgba(3, 5, 20, 0.6); color: var(--text); font: inherit; font-size: 18px;
+  }
+  label.field input:focus, label.field select:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+  .startBtn {
+    display: block; width: 100%; margin-top: 10px; min-height: 68px; border: none; border-radius: 999px; cursor: pointer;
+    font: inherit; font-size: 24px; font-weight: 800; letter-spacing: 0.06em; color: #fff;
+    background: linear-gradient(180deg, #ff6b6b 0%, #e02f3f 60%, #a3121f 100%);
+    box-shadow: 0 8px 26px rgba(224, 47, 63, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+  }
+  .startBtn:hover { filter: brightness(1.08); }
+  .credit { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; }
+  .credit a { color: var(--teal); }
+
+  /* ---------- Ability reveal ---------- */
+  .reveal { text-align: center; }
+  .reveal .you { color: var(--muted); font-size: 18px; }
+  .reveal .ab {
+    font-family: Georgia, "Palatino Linotype", serif; font-size: clamp(34px, 10vw, 54px); font-weight: 800; letter-spacing: 0.04em;
+    margin: 6px 0; color: var(--gold); text-shadow: 0 0 30px rgba(245, 201, 106, 0.7);
+    animation: glow 1.6s ease-in-out infinite alternate, pop 0.6s ease-out;
+  }
+  .reveal .rar { display: inline-block; padding: 4px 16px; border-radius: 999px; font-weight: 700; margin-bottom: 14px; }
+  .rar.Common { background: rgba(255, 255, 255, 0.12); color: #e6e8f5; }
+  .rar.Rare { background: rgba(67, 160, 255, 0.2); color: #8cc8ff; }
+  .rar.Epic { background: rgba(178, 101, 255, 0.22); color: #d4a8ff; }
+  .rar.Legendary { background: rgba(245, 201, 106, 0.22); color: var(--gold); }
+  @keyframes glow { from { text-shadow: 0 0 16px rgba(245, 201, 106, 0.4); } to { text-shadow: 0 0 36px rgba(245, 201, 106, 0.95); } }
+  @keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  /* ---------- Endings ---------- */
+  .ending h2 { font-size: 32px; text-align: center; }
+  .ending .endnum { text-align: center; color: var(--muted); font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .finalbars { margin-top: 18px; display: grid; gap: 8px; }
+  .finalbars .row { display: grid; grid-template-columns: 90px 1fr 48px; align-items: center; gap: 10px; font-size: 15px; }
+
+  /* ---------- Stat bars ---------- */
+  #stats {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    background: rgba(5, 7, 26, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line);
+    padding: 10px 12px; padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  #stats .grid { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .stat .lab { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; gap: 4px; }
+  .stat .lab b { color: var(--text); font-weight: 700; }
+  .track { height: 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+  .c-looks { background: linear-gradient(90deg, #ff6fb5, #ffb3da); }
+  .c-health { background: linear-gradient(90deg, #36c46b, #8ff0b0); }
+  .c-happiness { background: linear-gradient(90deg, #f2b63d, #ffe39a); }
+  .c-ego { background: linear-gradient(90deg, #8f63ff, #cbb4ff); }
+  .c-smarts { background: linear-gradient(90deg, #22b8d6, #8ceeff); }
+  .stat.flash .track { animation: flash 0.7s ease-out; }
+  @keyframes flash { 0% { box-shadow: 0 0 0 0 rgba(245, 201, 106, 0.9); } 100% { box-shadow: 0 0 0 8px rgba(245, 201, 106, 0); } }
+
+  /* ---------- Add people panel ---------- */
+  #addPanel {
+    position: fixed; inset: 0; z-index: 50; overflow-y: auto;
+    background: rgba(3, 4, 15, 0.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    padding: 24px 16px 40px;
+  }
+  #addPanel[hidden] { display: none; }
+  #addPanel .card { max-width: 560px; margin: 0 auto; }
+  .seg { display: flex; gap: 8px; margin-top: 6px; }
+  .seg label {
+    flex: 1; text-align: center; padding: 12px; border-radius: 999px; border: 1px solid var(--line); cursor: pointer;
+    color: var(--text); font-weight: 600;
+  }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg input:checked + span { color: var(--gold); }
+  .seg label:has(input:checked) { background: rgba(245, 201, 106, 0.16); border-color: var(--gold); }
+  .people { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+  .people li { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.05); font-size: 15px; }
+  .people li span { flex: 1; }
+  .people button { border: none; background: rgba(255, 122, 138, 0.18); color: var(--bad); border-radius: 999px; width: 34px; height: 34px; font-size: 18px; cursor: pointer; }
+  .empty { color: var(--muted); font-size: 14px; margin-top: 12px; }
+
+  @media (max-width: 560px) {
+    body { font-size: 17px; }
+    .card { padding: 20px 16px; border-radius: 20px; }
+    .card h2 { font-size: 23px; }
+    #stats .grid { gap: 6px; }
+    .stat .lab { flex-direction: column; font-size: 11px; line-height: 1.2; }
+    #who .pname { font-size: 16px; }
+    .choice { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div id="who"></div>
+  <button id="addBtn" type="button">+ Add people</button>
+</header>
+
+<main id="main"></main>
+
+<footer id="stats"><div class="grid" id="statGrid"></div></footer>
+
+<div id="addPanel" hidden>
+  <div class="card">
+    <h2>Add people</h2>
+    <p class="text" style="margin:0 0 16px;color:var(--muted);font-size:15px">Put your family and friends in the game! People you add show up 3 times more often.</p>
+    <form id="addForm" autocomplete="off">
+      <label class="field">Name
+        <input id="addName" maxlength="40" placeholder="e.g. Grandma Ruth" required>
+      </label>
+      <label class="field">Pronouns
+        <select id="addPro">
+          <option value="she">she / her</option>
+          <option value="he">he / him</option>
+          <option value="they">they / them</option>
+        </select>
+      </label>
+      <div class="field" style="color:var(--muted);font-size:15px;margin-bottom:14px">Friend or bully?
+        <div class="seg">
+          <label><input type="radio" name="addType" value="friend" checked><span>Friend</span></label>
+          <label><input type="radio" name="addType" value="bully"><span>Bully</span></label>
+        </div>
+      </div>
+      <button class="choice gold" type="submit">Add to the people list</button>
+    </form>
+    <ul class="people" id="peopleList"></ul>
+    <div class="choices"><button class="choice" type="button" id="addBack">Back</button></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* =========================================================
+   DATA
+   ========================================================= */
+
+const LAST_NAMES = `Vacker:resp:Everglen|Sencen:resp:Candleshade|Whitlock:bad:Atlantis|Pritchard:resp:Eternalia|Hollingsworth:norm:Eternalia|Bellamy:norm:Mysterium|Weatherby:norm:Mysterium|Hawthorne:norm:Mysterium|Merriweather:norm:Mysterium|Blackwood:norm:Atlantis|Wainwright:norm:Eternalia|Babblos:norm:Atlantis|Pembroke:norm:Atlantis|Ashcroft:norm:Mysterium|Lockwood:norm:Eternalia|Winslow:bad:Mysterium|Fairchild:norm:Mysterium|Radcliffe:norm:Eternalia|Hargrove:norm:Mysterium|Prescott:bad:Atlantis|Tillinghast:norm:Eternalia|Abernathy:norm:Atlantis|Pickering:bad:Eternalia|Cavanaugh:norm:Eternalia|Calloway:resp:Eternalia|Beauregard:resp:Eternalia|Alenefar:resp:Atlantis|Goodwin:norm:Atlantis|Harcourt:resp:Mysterium|Penrose:norm:Eternalia|Langley:norm:Atlantis|Bellingham:norm:Atlantis|Crowley:norm:Eternalia|Doolittle:bad:Atlantis|Dizznee:bad:Rimeshire|Grimshaw:resp:Eternalia|Pomeroy:resp:Eternalia|Sonden:norm:Eternalia|Copperfield:norm:Mysterium|Song:resp:Eternalia|Sutter:norm:Mysterium|Ruewen:resp:Havenfield|McCrae:norm:Eternalia|Hollister:norm:Eternalia|Ransom:bad:Eternalia|Greeley:norm:Eternalia|Talbot:resp:Eternalia|Wetherell:norm:Eternalia|Heslege:norm:Eternalia|Farnsworth:bad:Eternalia|Moffat:bad:Eternalia|Endal:norm:Eternalia|Bramble:resp:Eternalia|Treadwell:resp:Eternalia|Redek:norm:Eternalia|Witherspoon:norm:Eternalia|Underwood:bad:Eternalia|Appleton:resp:Eternalia|Heks:norm:Eternalia|Ledbetter:norm:Eternalia`
+  .split('|').map(s => { const [name, fam, home] = s.split(':'); return { name, fam, home }; });
+
+const FAM_LABEL = { bad: 'Bad match', resp: 'Respectable', norm: 'Normal' };
+
+function parsePeople(str) {
+  return str.split(',').map(s => {
+    const m = s.trim().match(/^(.*) \((he|she|they)\)$/);
+    return { name: m[1], pro: m[2] };
+  });
+}
+const NICE = parsePeople(`Alaria Glimmer (she), Zavion Zephyr (he), Valira Beacon (she), Lysander Hearth (she), Elowen Dewdrop (he), Caspian Echo (he), Mirabella Balm (she), Kaelen Spark (she), Xylia Bloom (she), Lucan Solace (he), Evander Guild (he), Zalika Cloak (she), Varian Shelter (she), Seraphina Chord (she), Dorian Flux (he), Lyra Anchor (she), Thorne Glade (she), Aria Whisper (she), Soren Haven (she), Maeve Kindle (she), Orion Drift (they), Nova Stellar (he), Zephyr Tide (he), Isla Meadow (she), Callum Forbe (he), Talia Mend (she), Ronan Current (he), Fiona Fetch (she), Kiran Prism (he), Elara Ascent (she), Bram Verity (he), Shay Aurora (she), Finnian Quill (he), Gemma Flint (she), Alaric Crest (she), Nesta Muse (she), Daxon Breeze (he), Iris Vivid (she), Kester Bolt (he), Mira Tether (she), Leander Pax (she), Selah Frost (she), Gideon Tinker (he), Opal Shimmer (she), Caelum Gale (she), Lana Remedy (she), Rhys Fluent (she), Viola Lyre (she), Elias Phase (she), Cora Vibe (she)`);
+const MEAN = parsePeople(`Vesper Sunder (he), Zarek Scorched (he), Kaelith Bleak (she), Morwen Void (he), Cassian Snare (he), Azura Blight (he), Valerius Grim (he), Lucinda Mock (she), Garrick Shock (he), Thalia Blur (she), Malakor Static (she), Zendaya Brag (she), Talon Tempest (he), Vixen Scorn (she), Draven Glare (he), Kira Loom (she), Sylas Fract (he), Bellamy Malice (he), Rogue Rust (he), Lilith Shade (she), Vane Torrent (she), Kaelen Bitter (she), Morgana Flare (she), Zarek Pierce (he), Cynthia False (he), Jax Spark (he), Trixie Warp (she), Viktor Shrill (he), Damian Snob (he), Rhea Sly (she), Brooke Spite (he), Lucius Cold (he), Talon Spike (they), Nixie Plague (she), Vaughn Sharp (he), Gideon Gale (he), Electra Jolting (they), Scylla Smoke (she), Balthazar Hoard (he), Nerissa Dread (she), Silas Shard (they), Vega Vandal (he), Lyssa Lash (she), Zephyr Bluster (she), Vespera Dark (she), Caelen Corrupt (she), Morrigan Mirage (they), Ignis Sear (he), Lilith Phantom (she), Varian Void (he)`);
+
+const FIRST_NAMES = ['Sophie', 'Keefe', 'Biana', 'Dex', 'Tam', 'Linh', 'Marella', 'Stina', 'Jensi', 'Maruca', 'Wylie', 'Rex', 'Lily', 'Ro', 'Della'];
+
+const CLASS_ORDER = ['history', 'pe', 'element', 'universe', 'multi'];
+
+// Templates: {sub} {obj} {pos} {Sub} {Pos}, and {v:singular/plural} for verbs that agree with the mentor.
+const ABILITIES = {
+  Conjurer:     { rar: 'Common', cls: 'history', desc: 'senses the hidden threads connecting items across space to pull objects out of, or store them inside, the “void.”',
+    task: '{Sub} {v:asks/ask} you to make a cup appear and disappear.',
+    can: ['The cup blinks in and out of the void.', 'Happiness +10'], cant: ['The cup is gone and you can’t bring it back.', 'Happiness -10'],
+    q: ['Where do Conjurers store objects?', ['The void', 'Their pockets', 'A Nexus', 'The Forbidden Cities'], 0] },
+  Empath:       { rar: 'Common', cls: 'pe', desc: 'detects and reads the emotions of those around them, often through touch or air currents.',
+    task: '{Sub} {v:asks/ask} you to read {pos} emotions.',
+    can: ['{Sub} {v:is/are} nervous about something!', 'Happiness +10'], cant: ['You feel nothing at all.', 'Happiness -10'],
+    q: ['What do Empaths read?', ['Thoughts', 'Emotions', 'Languages', 'Machines'], 1] },
+  Enhancer:     { rar: 'Legendary', cls: 'element', desc: 'emits raw power from their fingertips to amplify any other elf’s ability.',
+    task: '{Sub} {v:holds/hold} out a hand and {v:asks/ask} you to enhance {obj}.',
+    can: ['{Pos} ability glows twice as bright.', 'Happiness +10'], cant: ['Your fingers just tingle.', 'Happiness -10'],
+    q: ['What does an Enhancer make stronger?', ['Their own muscles', 'Wind', 'Other elves’ abilities', 'Light'], 2] },
+  Flasher:      { rar: 'Common', cls: 'universe', desc: 'absorbs and bends light to make beams, glowing orbs, or intense colors.',
+    task: '{Sub} {v:asks/ask} you to flash some light.',
+    can: ['A rainbow beam lights up the room.', 'Happiness +10'], cant: ['Nothing happens.', 'Happiness -10'],
+    q: ['What does a Flasher bend?', ['Water', 'Metal', 'Shadows', 'Light'], 3] },
+  Froster:      { rar: 'Rare', cls: 'multi', desc: 'directs moisture and cold particles to freeze objects, make snow, or shape ice.',
+    task: '{Sub} {v:asks/ask} you to freeze the desk.',
+    can: ['The desk turns to ice.', 'Happiness +10'], cant: ['The desk is barely cold.', 'Happiness -10'],
+    q: ['What does a Froster use to make ice?', ['Moisture and cold air', 'Fire', 'Shadowvapor', 'Sound'], 0] },
+  Guster:       { rar: 'Common', cls: 'history', desc: 'feels and controls wind currents, from small drafts to huge storms.',
+    task: '{Sub} {v:asks/ask} you to blow over the desk.',
+    can: ['It crashes over!', 'Happiness +10'], cant: ['You only ruffle {pos} hair.', 'Happiness -10'],
+    q: ['What does a Guster control?', ['Water', 'Wind', 'Minds', 'Light'], 1] },
+  Hydrokinetic: { rar: 'Epic', cls: 'element', desc: 'senses water particles to control water, make tidal waves, or command rain.',
+    task: '{Sub} {v:asks/ask} you to lift the water out of a glass.',
+    can: ['You can, but you splash {obj}.', 'Happiness +5'], cant: ['The glass tips over on your shoes.', 'Happiness -10'],
+    q: ['What can a Hydrokinetic make?', ['Force fields', 'Fire', 'Tidal waves', 'Shadows'], 2] },
+  Inflictor:    { rar: 'Epic', cls: 'multi', desc: 'turns strong emotions into psychic force to cause pain or heal minds.',
+    task: '{Sub} {v:asks/ask} you to push out a feeling.',
+    can: ['Everyone in the room grabs their head.', 'Ego +10, Happiness -5'], cant: ['You just feel grumpy.', 'Happiness -10'],
+    q: ['What does an Inflictor turn into force?', ['Light', 'Wind', 'Heat', 'Strong emotions'], 3] },
+  Mesmer:       { rar: 'Legendary', cls: 'history', desc: 'controls another person’s actions by lulling them into a trance.',
+    task: '{Sub} {v:asks/ask} you to make {obj} clap {pos} hands.',
+    can: ['{Sub} {v:claps/clap}! Everyone stares.', 'Ego +20, Happiness +10'], cant: ['{Sub} {v:yawns/yawn}.', 'Ego -10'],
+    q: ['How does a Mesmer control people?', ['By lulling them into a trance', 'By yelling', 'By freezing them', 'By reading their thoughts'], 0] },
+  Phaser:       { rar: 'Rare', cls: 'pe', desc: 'breaks down their atomic density to walk through walls.',
+    task: '{Sub} {v:asks/ask} you to walk through the wall.',
+    can: ['You step right through!', 'Happiness +10'], cant: ['You get stuck halfway.', 'Health -5, Happiness -10'],
+    q: ['How does a Phaser walk through walls?', ['By blinking', 'By breaking down their atomic density', 'By turning invisible', 'By using a Pathfinder'], 1] },
+  Polyglot:     { rar: 'Common', cls: 'multi', desc: 'understands, speaks, and copies any language perfectly.',
+    task: '{Sub} {v:starts/start} speaking gnomish to you.',
+    can: ['You understand every word!', 'Smarts +10, Happiness +10'], cant: ['It sounds like humming.', 'Happiness -10'],
+    q: ['What can a Polyglot do?', ['Fix machines', 'Make shields', 'Understand any language', 'Freeze things'], 2] },
+  Psionipath:   { rar: 'Rare', cls: 'pe', desc: 'focuses force to build near-unbreakable shields and force fields.',
+    task: '{Sub} {v:throws/throw} a ball at you. Block it with a force field!',
+    can: ['It bounces off!', 'Happiness +10'], cant: ['It hits you in the nose.', 'Health -5, Happiness -10'],
+    q: ['What does a Psionipath make?', ['Fire', 'Wind', 'Ice', 'Force fields'], 3] },
+  Pyrokinetic:  { rar: 'Epic', cls: 'element', desc: 'controls heat and sparks fire; the only forbidden ability in elvin society.',
+    task: '{Sub} {v:asks/ask} you to show your ability.',
+    can: ['Your hands burst into flames. Everyone screams. Pyrokinesis is forbidden! You’re being sent to Exillium.', 'Happiness -20, Ego -10'], cant: ['Only smoke comes out. Nobody finds out yet.', 'Happiness -10'],
+    q: ['Why is pyrokinesis special?', ['It’s the only forbidden ability', 'It’s the most common', 'It only works underwater', 'It’s taught at Exillium'], 0] },
+  Shade:        { rar: 'Rare', cls: 'universe', desc: 'controls darkness and a dangerous shadow-substance called shadowvapor.',
+    task: '{Sub} {v:asks/ask} you to pull the shadows off the wall.',
+    can: ['The room goes dark and cold.', 'Ego +10'], cant: ['The shadows don’t move.', 'Happiness -10'],
+    q: ['What dangerous substance does a Shade control?', ['Sifter sediment', 'Shadowvapor', 'Moonseed', 'Coreglow dust'], 1] },
+  Technopath:   { rar: 'Common', cls: 'universe', desc: 'communicates with machines to design gadgets and master mechanical systems.',
+    task: '{Sub} {v:hands/hand} you a broken Imparter to fix.',
+    can: ['It works!', 'Smarts +10'], cant: ['It sparks and dies.', 'Happiness -10'],
+    q: ['What does a Technopath talk to?', ['Animals', 'Plants', 'Machines and gadgets', 'Ghosts'], 2] },
+  Telepath:     { rar: 'Common', cls: 'history', desc: 'reads thoughts and sends mental messages; two synced Telepaths can form a “Cognate” bond.',
+    task: '{Sub} {v:asks/ask} you to read {pos} thoughts.',
+    can: ['{Sub} {v:was/were} thinking about lunch.', 'Happiness +10'], cant: ['All you hear is your own thoughts.', 'Happiness -10'],
+    q: ['What do two synced Telepaths form?', ['A Nexus', 'A crush cuff', 'A Registry', 'A Cognate'], 3] },
+  Vanisher:     { rar: 'Common', cls: 'pe', desc: 'bends light around their own body to turn invisible.',
+    task: '{Sub} {v:asks/ask} you to disappear.',
+    can: ['You’re gone!', 'Happiness +10'], cant: ['Only your hand disappears.', 'Happiness -10'],
+    q: ['How does a Vanisher become invisible?', ['By bending light around their body', 'By phasing', 'By wearing a cloak', 'By going into the void'], 0] },
+  Vociferator:  { rar: 'Rare', cls: 'multi', desc: 'makes their voice so loud it can shatter things and knock people out.',
+    task: '{Sub} {v:asks/ask} you to yell.',
+    can: ['You shatter every window in the room.', 'Ego +10, Happiness -5'], cant: ['You squeak.', 'Ego -10'],
+    q: ['What does a Vociferator make louder?', ['Wind', 'Their voice', 'Thunder', 'Their footsteps'], 1] },
+};
+
+// Rarity first, then ability within it. Epics are weighted 5.5 / 5.5 / 4.
+const RARITY_ODDS = [['Common', 50], ['Rare', 25], ['Epic', 15], ['Legendary', 10]];
+const EPIC_ODDS = [['Hydrokinetic', 5.5], ['Inflictor', 5.5], ['Pyrokinetic', 4]];
+
+const SKILLS = ['Telekinesis', 'Levitation', 'Blinking', 'Body temperature regulation', 'Darkness vision', 'Breath control', 'Appetite suppression', 'Channeling', 'Outward channeling'];
+
+const COACHES = {
+  right: { name: 'Coach Bora', pro: 'he', hemi: 'Right hemisphere' },
+  ambi:  { name: 'Coach Rohana', pro: 'she', hemi: 'Ambi hemisphere' },
+  left:  { name: 'Coach Wilda', pro: 'she', hemi: 'Left hemisphere' },
+};
+
+const Q = (q, a, c) => ({ q, a, c });
+const ENTRANCE = [
+  Q('What is the common way of expressing love, usually as a gift?', ['Crush cuffs', 'Foxfire', 'Pyrokinetics', 'Crushlets'], 0),
+  Q('What is the mandatory silver safety cuff worn by young elves to prevent fading during a light-leap?', ['Pathfinder', 'Nexus', 'Sifter', 'Registry Pendant'], 1),
+  Q('What school do most elf kids go to?', ['Exillium', 'Foxfire', 'Havenfield', 'Atlantis'], 1),
+  Q('What do elves use to talk to each other from far away?', ['Imparter', 'Pathfinder', 'Nexus', 'Crush cuff'], 0),
+  Q('Who makes the rules for the Lost Cities?', ['The Black Swan', 'The goblins', 'The Council', 'The mentors'], 2),
+  Q('Which of these is a yummy elvin dessert?', ['Mallowmelt', 'Verminion', 'Splotching', 'Shadowvapor'], 0),
+  Q('What do elves call the human world?', ['The Neverseen', 'The Forbidden Cities', 'Ravagog', 'Eternalia'], 1),
+  Q('What shape is the main building at Foxfire?', ['A dome', 'A tower', 'A pyramid', 'A castle'], 2),
+];
+const MIDTERMS = [
+  Q('What precise substance is applied to the interior of Foxfire thinking caps to block out environmental mental interference during examinations?', ['Coreglow dust', 'Sifter sediment', 'Concentrated moonseed extract', 'Ground purpurite crystals'], 1),
+  Q('What specific color banner is flown in Eternalia to publicly broadcast that an official Council tribunal session is in progress?', ['Gold', 'Blue', 'Crimson', 'Silver'], 1),
+  Q('Which rare ingredient must be carefully titrated into a standard youth juice recipe to stabilize its overall ambient temperature?', ['Lushberry pulp', 'Mallowmelt yeast', 'Ripplefluff skin', 'Flaretail root'], 3),
+  Q('Which species works as bodyguards for the elves?', ['Gnomes', 'Goblins', 'Trolls', 'Dwarves'], 1),
+  Q('What is the name of the ogre city?', ['Ravagog', 'Atlantis', 'Mysterium', 'Rimeshire'], 0),
+  Q('What is an elf called who never gets an ability?', ['A bad match', 'A Talentless', 'A Vanisher', 'A Guster'], 1),
+  Q('What is it called when two Telepaths form a powerful bond?', ['A Nexus', 'A Cognate', 'A Crush cuff', 'A Registry'], 1),
+  Q('Which ability is forbidden in elvin society?', ['Shade', 'Mesmer', 'Pyrokinetic', 'Inflictor'], 2),
+];
+const FINALS = [
+  Q('What is the capital city of the Lost Cities?', ['Atlantis', 'Eternalia', 'Mysterium', 'Havenfield'], 1),
+  Q('What rebel group uses a black swan as its symbol?', ['The Neverseen', 'The Council', 'The Black Swan', 'The goblins'], 2),
+  Q('What symbol do the Neverseen have on their cloaks?', ['A swan', 'An eye', 'A star', 'A flame'], 1),
+  Q('What is the winged horse that elves protect?', ['A Verminion', 'An imp', 'An alicorn', 'A gremlin'], 2),
+  Q('Which elvin city is under the ocean?', ['Eternalia', 'Atlantis', 'Mysterium', 'Everglen'], 1),
+  Q('What game do Foxfire students play in P.E.?', ['Splotching', 'Base quest', 'Leaping', 'Blinking'], 0),
+];
+
+const ENDINGS = {
+  dead:      { n: 1, title: 'Dead', text: 'You feel great. In fact, better than ever in your life. Wait. You don’t have a heartbeat. Or a pulse. You are DEAD. <b>Game over.</b>' },
+  neverseen: { n: 2, title: 'The Neverseen', text: 'One day, you go to the lair in your normal black cloak. You smile at Fintan and Ruy as they pass. Fintan says you have to go to Atlantis to deliver something to another member. But when you get to Atlantis, Bronte and Terik grab you. You are captured. Eventually a rock from the top of the cell falls on you and you die.' },
+  blackswan: { n: 3, title: 'The Black Swan', text: 'One day, at a leaping crystal, a Neverseen member grabs you. You barely escape with your life. You decide to go undercover. You stop going to Foxfire, always on the run. One day the Neverseen finally catch up to you. R.I.P.' },
+  exile:     { n: 4, title: 'Exile', text: 'You failed the Exillium finals, so you are sent to Exile. Your mind gets broken, and you live for 100,000 years, drooling and rotting away.' },
+  passedFox: { n: 5, title: 'Passed Foxfire', text: 'You passed the test and everyone lived happily ever after.' },
+  almost:    { n: 6, title: 'Almost Passed', text: 'You were close to passing, but you failed anyway. You go to Exillium and it is boring. Finally, you leave and are admitted back. You live a quiet, boring life.' },
+  passedEx:  { n: 7, title: 'Passed Exillium', text: 'You get back into the Lost Cities. You live a quiet, boring life.' },
+  failed:    { n: 8, title: 'Failed', text: 'You almost passed. NOPE. You failed horribly. You live a hard life, full of labor, and you never get any credit.' },
+};
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+
+const STATS = ['looks', 'health', 'happiness', 'ego', 'smarts'];
+const STAT_LABEL = { looks: 'Looks', health: 'Health', happiness: 'Happiness', ego: 'Ego', smarts: 'Smarts' };
+const START_STATS = { health: 85, happiness: 80, smarts: 60, looks: 70, ego: 50 };
+
+const $ = s => document.querySelector(s);
+const main = $('#main');
+const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+const chance = p => Math.random() < p;
+const clamp = v => Math.max(0, Math.min(100, v));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const sample = (arr, n) => shuffle(arr).slice(0, n);
+function weighted(pairs) { const total = pairs.reduce((t, p) => t + p[1], 0); let r = Math.random() * total; for (const [v, w] of pairs) { if ((r -= w) < 0) return v; } return pairs[pairs.length - 1][0]; }
+
+// The chance that a "someone is mean to you" roll comes out bad. Bad match families get 67%.
+const meanOdds = () => (S.fam === 'bad' ? 0.67 : 0.5);
+
+const PRONOUNS = {
+  he:   { sub: 'he', obj: 'him', pos: 'his', plural: false },
+  she:  { sub: 'she', obj: 'her', pos: 'her', plural: false },
+  they: { sub: 'they', obj: 'them', pos: 'their', plural: true },
+};
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+function tpl(str, person) {
+  const p = PRONOUNS[person ? person.pro : 'they'];
+  return str
+    .replace(/\{v:([^/}]+)\/([^}]+)\}/g, (_, one, many) => (p.plural ? many : one))
+    .replace(/\{Sub\}/g, cap(p.sub)).replace(/\{Pos\}/g, cap(p.pos))
+    .replace(/\{sub\}/g, p.sub).replace(/\{obj\}/g, p.obj).replace(/\{pos\}/g, p.pos)
+    .replace(/\{name\}/g, person ? nm(person) : '');
+}
+const nm = p => `<span class="nm">${esc(p.name)}</span>`;
+
+/* ---------- People list ---------- */
+let ADDED = [];
+try { ADDED = JSON.parse(localStorage.getItem('klc-people') || '[]') || []; } catch (e) { ADDED = []; }
+function saveAdded() { try { localStorage.setItem('klc-people', JSON.stringify(ADDED)); } catch (e) { /* storage unavailable */ } }
+
+// kind: 'nice' (friends), 'mean' (bullies), or 'any' (the whole people list). Added people count 3 times.
+function pickPerson(kind, avoid) {
+  const pool = [];
+  const add = (p, w) => { if (avoid && p.name === avoid.name) return; for (let i = 0; i < w; i++) pool.push(p); };
+  if (kind !== 'mean') NICE.forEach(p => add(p, 1));
+  if (kind !== 'nice') MEAN.forEach(p => add(p, 1));
+  ADDED.forEach(p => {
+    if (kind === 'any' || (kind === 'nice' && p.type === 'friend') || (kind === 'mean' && p.type === 'bully')) add(p, 3);
+  });
+  return rand(pool);
+}
+
+/* =========================================================
+   STATE & STATS
+   ========================================================= */
+
+let S = null;
+
+function newState() {
+  return {
+    name: '', gender: '', last: '', fam: 'norm', home: '',
+    st: { ...START_STATS },
+    zero: false,
+    ability: null,
+    flags: { neverseen: false, blackswan: false },
+    school: null,         // 'foxfire' | 'exillium'
+    phase: 'pre',         // 'pre' before the midterm break, 'post' after it
+    returned: false,      // already came back to Foxfire from Exillium once
+    exMidDone: false,     // already took Exillium midterms
+    classStart: 0, classCount: 0,
+    friend: null,
+    hintNext: false, hintFinals: false,
+    coach: null, skillsPassed: [],
+    mask: null,           // 'friend' | 'told' | 'secret'
+    dead: false, reason: null,
+    council: null,
+  };
+}
+
+function parseFx(fx) {
+  if (!fx) return [];
+  return fx.split(',').map(part => {
+    const m = part.trim().match(/^(\w+)\s*([+-]\d+)$/);
+    return [m[1].toLowerCase(), parseInt(m[2], 10)];
+  });
+}
+
+// Applies stat changes and returns the actual changes as [stat, delta] pairs.
+function applyFx(fx, mult = 1) {
+  const out = [];
+  const zeroBefore = S.zero;
+  for (const [k, d0] of parseFx(fx)) {
+    let d = d0 * mult;
+    if (zeroBefore && d > 0) d = Math.max(0, d - 5);
+    S.st[k] = clamp(S.st[k] + d);
+    out.push([k, d]);
+    flashStat(k);
+  }
+  if (!S.zero && STATS.some(k => S.st[k] <= 0)) { S.zero = true; S.zeroJustHit = true; }
+  renderStats();
+  return out;
+}
+function mergeDeltas(list) {
+  const sum = {}, order = [];
+  for (const [k, d] of list) { if (!(k in sum)) { sum[k] = 0; order.push(k); } sum[k] += d; }
+  return order.map(k => [k, sum[k]]);
+}
+const fmtDeltas = list => list.map(([k, d]) => `${STAT_LABEL[k]} ${d >= 0 ? '+' : ''}${d}`).join(', ');
+
+/* =========================================================
+   RENDERING
+   ========================================================= */
+
+function renderStats() {
+  const st = S ? S.st : START_STATS;
+  const grid = $('#statGrid');
+  if (!grid.children.length) {
+    grid.innerHTML = STATS.map(k => `<div class="stat" data-k="${k}"><div class="lab"><span>${STAT_LABEL[k]}</span><b></b></div><div class="track"><div class="fill c-${k}"></div></div></div>`).join('');
+  }
+  for (const k of STATS) {
+    const el = grid.querySelector(`[data-k="${k}"]`);
+    el.querySelector('b').textContent = st[k] + '%';
+    el.querySelector('.fill').style.width = st[k] + '%';
+  }
+}
+function flashStat(k) {
+  const el = document.querySelector(`#statGrid [data-k="${k}"]`);
+  if (!el) return;
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+function renderTop() {
+  const who = $('#who');
+  if (!S || !S.last) { who.innerHTML = '<span class="pname">Keeper of the Lost Cities Sim</span>'; return; }
+  const bits = [`<span class="pname">${esc(S.name)} ${esc(S.last)}</span>`];
+  bits.push(`<span class="badge fam" title="${esc(S.home)}">${FAM_LABEL[S.fam]}</span>`);
+  if (S.school) bits.push(`<span class="badge school">${S.school === 'foxfire' ? 'Foxfire' : 'Exillium'}</span>`);
+  if (S.ability) bits.push(`<span class="badge">${S.ability}</span>`);
+  if (S.flags.neverseen) bits.push('<span class="badge flag-ns">👁 Neverseen member</span>');
+  if (S.flags.blackswan) bits.push('<span class="badge flag-bs">🦢 Black Swan member</span>');
+  who.innerHTML = bits.join('');
+}
+
+/*
+  show() draws one screen.
+    title, sub, text (HTML), fx (stat change string, applied now), mult (for doubled changes),
+    deltas (already-applied changes to report), choices [{label, go, cls}], next (for a single Continue button).
+*/
+function show(o) {
+  let deltas = o.deltas ? o.deltas.slice() : [];
+  if (o.fx) deltas = deltas.concat(applyFx(o.fx, o.mult || 1));
+  deltas = mergeDeltas(deltas);
+  let extra = '';
+  if (S && S.zeroJustHit) {
+    S.zeroJustHit = false;
+    extra = '<div class="note">⚠ One of your stats hit 0! For the rest of the game, every stat increase is 5 smaller.</div>';
+  }
+  main.innerHTML = `
+    <div class="card ${o.cls || ''}">
+      ${o.sub ? `<div class="sub">${o.sub}</div>` : ''}
+      <h2>${o.title}</h2>
+      <div class="text">${o.text || ''}</div>
+      ${deltas.length ? `<div class="delta"><b>What happened:</b>${fmtDeltas(deltas)}</div>` : ''}
+      ${extra}
+      <div class="choices"></div>
+    </div>`;
+  const box = main.querySelector('.choices');
+  const choices = o.choices || [{ label: o.nextLabel || 'Continue', go: o.next }];
+  for (const c of choices) box.appendChild(makeButton(c.label, c.go, c.cls));
+  renderTop();
+  window.scrollTo(0, 0);
+}
+function makeButton(label, go, cls) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'choice' + (cls ? ' ' + cls : '');
+  b.innerHTML = label;
+  b.addEventListener('click', () => {
+    main.querySelectorAll('.choice').forEach(x => { x.disabled = true; });
+    go();
+  });
+  return b;
+}
+// A result screen: text + stat changes + Continue.
+const out = (title, text, fx, next, mult) => show({ title, text: `<p>${text}</p>`, fx, mult, next });
+
+/* ---------- Quizzes ---------- */
+// qs: list of questions. hint: how many wrong answers to cross out on each question.
+function quiz({ title, sub, intro, qs, hint = 0, onDone }) {
+  const results = [];
+  let i = 0;
+  const ask = () => {
+    const q = qs[i];
+    const wrongs = [0, 1, 2, 3].filter(n => n !== q.c);
+    const crossed = sample(wrongs, Math.min(hint, 3));
+    main.innerHTML = `
+      <div class="card">
+        ${sub ? `<div class="sub">${sub}</div>` : ''}
+        <h2>${title}</h2>
+        ${i === 0 && intro ? `<div class="text"><p>${intro}</p></div>` : ''}
+        ${hint ? `<div class="hint">✨ Hint: ${hint === 1 ? 'one wrong answer is' : hint + ' wrong answers are'} crossed out.</div>` : ''}
+        ${qs.length > 1 ? `<div class="qnum">Question ${i + 1} of ${qs.length}</div>` : ''}
+        <div class="text"><p><b>${esc(q.q)}</b></p></div>
+        <div class="choices"></div>
+        <div class="fb"></div>
+      </div>`;
+    const box = main.querySelector('.choices');
+    q.a.forEach((ans, n) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice quiz' + (crossed.includes(n) ? ' x' : '');
+      b.innerHTML = `<span class="letter">${'ABCD'[n]}</span><span>${esc(ans)}</span>`;
+      if (crossed.includes(n)) b.disabled = true;
+      b.addEventListener('click', () => {
+        const right = n === q.c;
+        results.push(right);
+        box.querySelectorAll('.choice').forEach((x, m) => {
+          x.disabled = true;
+          if (m === q.c) x.classList.add('right');
+          else if (m === n) x.classList.add('wrong');
+          else if (!x.classList.contains('x')) x.classList.add('dim');
+        });
+        const fb = main.querySelector('.fb');
+        fb.innerHTML = `<div class="feedback ${right ? 'good' : 'bad'}">${right ? 'Correct!' : `Wrong — the answer was ${'ABCD'[q.c]}. ${esc(q.a[q.c])}.`}</div><div class="choices"></div>`;
+        const last = i === qs.length - 1;
+        fb.querySelector('.choices').appendChild(makeButton(last ? 'Continue' : 'Next question', () => {
+          i++;
+          if (i < qs.length) ask(); else onDone(results);
+        }, 'gold'));
+      });
+      box.appendChild(b);
+    });
+    renderTop();
+    window.scrollTo(0, 0);
+  };
+  ask();
+}
+const countTrue = arr => arr.filter(Boolean).length;
+
+/* ---------- Exillium skill rolls ---------- */
+function rollSkills(list) { return list.map(skill => ({ skill, ok: chance(0.5) })); }
+const skillList = rolls => `<ul class="skills">${rolls.map(r => `<li>${r.ok ? '✅' : '❌'} ${r.skill}</li>`).join('')}</ul>`;
+function markPassed(skill) { if (!S.skillsPassed.includes(skill)) S.skillsPassed.push(skill); }
+// Skills to choose from for "use a skill": the ones you passed, or all of them if you haven't passed any yet.
+const usableSkills = () => (S.skillsPassed.length ? S.skillsPassed : SKILLS);
+function ensureCoach() { if (!S.coach) S.coach = rand(Object.values(COACHES)); }
+const coach = () => ({ name: S.coach.name, pro: S.coach.pro });
+
+/* =========================================================
+   SCREENS
+   ========================================================= */
+
+/* ---------- Start ---------- */
+function startScreen() {
+  S = newState();
+  renderStats();
+  renderTop();
+  main.innerHTML = `
+    <div class="card">
+      <div class="title-big">Keeper of the<br>Lost Cities Sim</div>
+      <p class="tagline">✦ A fan game designed by Ami ✦</p>
+      <form id="startForm" autocomplete="off">
+        <label class="field">Your game name
+          <input id="inName" maxlength="30" placeholder="Leave blank for a random name">
+        </label>
+        <label class="field">Gender
+          <input id="inGender" maxlength="30" placeholder="Leave blank to pick for you">
+        </label>
+        <button class="startBtn" type="submit">Start</button>
+      </form>
+      <p class="credit">Based on Shannon Messenger’s <i>Keeper of the Lost Cities</i>. Made for family and friends.<br><a href="../games.html">← All games</a></p>
+    </div>`;
+  $('#startForm').addEventListener('submit', e => {
+    e.preventDefault();
+    S.name = $('#inName').value.trim() || rand(FIRST_NAMES);
+    S.gender = $('#inGender').value.trim() || rand(['girl', 'boy']);
+    const ln = rand(LAST_NAMES);
+    S.last = ln.name; S.fam = ln.fam; S.home = ln.home;
+    const famLine = { bad: 'Your parents are a <b>bad match</b>. Some elves never let you forget it.', resp: 'Your family is <b>respectable</b>. Everyone knows your name.', norm: 'Your family is <b>normal</b>. Nothing special, nothing terrible.' }[S.fam];
+    show({
+      title: `${esc(S.name)} ${esc(S.last)}`,
+      sub: 'Your story begins',
+      text: `<p>You are ${esc(S.name)} ${esc(S.last)}, from ${S.home}.</p><p>${famLine}</p>`,
+      next: () => ({ bad: badMatch1, resp: resp1, norm: normal1 }[S.fam])(),
+    });
+  });
+}
+
+/* ---------- Before Foxfire ---------- */
+function badMatch1() {
+  const m = pickPerson('mean');
+  show({
+    title: 'Growing up', sub: 'Before Foxfire',
+    text: `<p>At school, your friends are mean. You are so lonely.</p><p>Once, ${nm(m)} knocks you out, calling your parents a “stupid bad match” and saying ${PRONOUNS[m.pro].sub} wouldn’t be surprised if you were a Talentless.</p>`,
+    fx: 'Happiness -20, Ego -10, Smarts +10',
+    next: () => (chance(0.5) ? badMatch2() : badMatch3()),
+  });
+}
+function badMatch2() {
+  show({ title: 'The locker', sub: 'Before Foxfire', text: '<p>One day someone shoves you into a locker and you get hurt.</p>', fx: 'Health -5, Smarts +5', next: badMatch3 });
+}
+function badMatch3() {
+  S.school = 'foxfire';
+  show({ title: 'Starting Foxfire', sub: 'Before Foxfire', text: '<p>You start Foxfire! As you walk into the giant glass pyramid, people look and whisper.</p>', fx: 'Happiness -5', next: entranceExam });
+}
+
+function resp1() {
+  show({
+    title: 'Growing up', sub: 'Before Foxfire',
+    text: '<p>At school, you are idolized. Worshiped even. Every day you receive crush cuffs in your locker. You are so excited for Foxfire to start!</p>',
+    fx: 'Happiness +20, Looks +20, Ego +20, Smarts -10',
+    next: () => (chance(0.5) ? resp2() : resp3()),
+  });
+}
+function resp2() {
+  const p = pickPerson('any');
+  show({
+    title: 'Someone likes you', sub: 'Before Foxfire',
+    text: `<p>You meet ${nm(p)}. ${cap(PRONOUNS[p.pro].sub)} ${PRONOUNS[p.pro].plural ? 'ask' : 'asks'} you out.</p>`,
+    fx: 'Ego +5',
+    choices: [
+      { label: 'Say yes', go: resp4 },
+      { label: 'Say no', go: () => out('You say no', 'You turn them down. Everyone wants to date you anyway.', 'Ego +10', resp3) },
+    ],
+  });
+}
+function resp3() {
+  S.school = 'foxfire';
+  show({ title: 'Starting Foxfire', sub: 'Before Foxfire', text: '<p>You start going to Foxfire. As you walk through the courtyard, people wave.</p>', fx: 'Ego +10', next: entranceExam });
+}
+function resp4() {
+  show({ title: 'The first date', sub: 'Before Foxfire', text: '<p>Your first date is good. But no spark. You break up.</p>', fx: 'Happiness -10, Ego -10', next: resp3 });
+}
+
+function normal1() {
+  show({
+    title: 'Growing up', sub: 'Before Foxfire',
+    text: '<p>Life is life. Nothing exciting happens. You have friends.</p>',
+    fx: 'Happiness +5',
+    next: () => (chance(0.5) ? normal2() : entranceExam()),
+  });
+}
+function normal2() {
+  const p = pickPerson('any');
+  show({
+    title: 'Someone likes you', sub: 'Before Foxfire',
+    text: `<p>${nm(p)} asks you out.</p>`,
+    fx: 'Looks +5',
+    choices: [
+      { label: 'Say yes', go: () => dateScreen(p) },
+      { label: 'Say no', go: entranceExam },
+    ],
+  });
+}
+function dateScreen(p) {
+  S.school = 'foxfire';
+  show({
+    title: 'The date', sub: 'Before Foxfire',
+    text: `<p>You go on a date with ${nm(p)} and it is wonderful. You take a moonlight stroll and have your first kiss.</p>`,
+    fx: 'Looks +10, Happiness +20',
+    next: startFoxfire,
+  });
+}
+
+/* ---------- Starting Foxfire ---------- */
+function entranceExam() {
+  S.school = 'foxfire';
+  quiz({
+    title: 'Foxfire entrance exam', sub: 'Foxfire',
+    intro: 'Before you can start at Foxfire, you have to pass the entrance exam. One question. No pressure.',
+    qs: sample(ENTRANCE, 1),
+    onDone: r => {
+      if (r[0]) return out('You passed!', 'You got into Foxfire!', null, startFoxfire);
+      out('You failed the entrance exam', 'Foxfire won’t take you. You are being sent to Exillium.', 'Ego -50, Smarts -50', exilliumSorting);
+    },
+  });
+}
+function startFoxfire() {
+  S.school = 'foxfire';
+  show({
+    title: 'Start of year celebration', sub: 'Foxfire',
+    text: '<p>You dress up as an Onyx Gremlin and do a dance with your class for the start of the year celebration.</p>',
+    fx: 'Ego -10',
+    next: () => abilityTesting(abilityScreen),
+  });
+}
+function rollAbility() {
+  const rar = weighted(RARITY_ODDS);
+  if (rar === 'Epic') return weighted(EPIC_ODDS);
+  return rand(Object.keys(ABILITIES).filter(k => ABILITIES[k].rar === rar));
+}
+function abilityTesting(next) {
+  S.ability = rollAbility();
+  const A = ABILITIES[S.ability];
+  const vowel = /^[AEIOU]/.test(S.ability);
+  show({
+    title: 'Ability testing', sub: 'Foxfire', cls: 'reveal',
+    text: `<p class="you">The mentors test you. The results are in… You are ${vowel ? 'an' : 'a'}…</p>
+      <div class="ab">${S.ability.toUpperCase()}!</div>
+      <div class="rar ${A.rar}">${A.rar}</div>
+      <p>A${vowel ? 'n' : ''} ${S.ability} ${A.desc}</p>`,
+    next,
+  });
+}
+
+/* ---------- Ability screens ---------- */
+function abilityScreen() {
+  const A = ABILITIES[S.ability];
+  const mentor = pickPerson('nice');
+  show({
+    title: `${S.ability} training`, sub: 'Foxfire',
+    text: `<p>${nm(mentor)} mentors your class.</p><p>${tpl(A.task, mentor)}</p>`,
+    choices: [{
+      label: 'Try it!', go: () => {
+        const ok = chance(0.5);
+        const [text, fx] = ok ? A.can : A.cant;
+        show({
+          title: ok ? 'You can do it!' : 'You can’t do it…', sub: 'Foxfire',
+          text: `<p>${tpl(text, mentor)}</p>`, fx,
+          next: () => {
+            if (S.ability === 'Pyrokinetic' && ok) return exilliumSorting();
+            S.classStart = CLASS_ORDER.indexOf(A.cls);
+            S.classCount = 0;
+            nextClass();
+          },
+        });
+      },
+    }],
+  });
+}
+
+/* ---------- Class loop ---------- */
+function nextClass() {
+  if (S.classCount >= 5) return lunch();
+  const cls = CLASS_ORDER[(S.classStart + S.classCount) % 5];
+  S.classCount++;
+  ({ history: elvinHistory, pe: physEd, element: elementalism, universe: universe, multi: multispecial })[cls]();
+}
+function elvinHistory() {
+  const opts = ['Vallon Vacker', 'Fitzroy Vacker', 'Alvar Vacker', 'Alden Vacker'];
+  show({
+    title: 'Elvin History', sub: `Class ${S.classCount} of 5`,
+    text: '<p>You learn about the ancient Councillors. Your mentor tells the story of how the first Council was formed to keep peace in the Lost Cities, and how the oldest families, like the Vackers, helped lead it.</p><p>Then the mentor asks: <b>“What was the name of the Vacker on the original Council?”</b></p>',
+    choices: opts.map(o => ({
+      label: o,
+      go: () => o === 'Vallon Vacker'
+        ? show({ title: 'Correct!', text: '<p class="good">Correct! It was Vallon Vacker.</p>', fx: 'Smarts +10', next: nextClass })
+        : show({ title: 'Wrong', text: '<p class="bad">Wrong — the answer was Vallon Vacker.</p>', fx: 'Smarts -5, Ego -5', next: nextClass }),
+    })),
+  });
+}
+function physEd() {
+  show({
+    title: 'P.E.', sub: `Class ${S.classCount} of 5`,
+    text: '<p>You play splotching!</p>',
+    choices: [
+      { label: 'Attack', go: () => (chance(0.5)
+        ? out('You win!', 'You splotch everyone on the other team.', 'Ego +10, Health -5', nextClass)
+        : out('Splotched!', 'You get splotched.', 'Ego -10, Looks -5', nextClass)) },
+      { label: 'Defend', go: () => out('Splotched!', 'You get splotched anyway.', 'Looks -10', nextClass) },
+    ],
+  });
+}
+function elementalism() {
+  show({ title: 'Elementalism', sub: `Class ${S.classCount} of 5`, text: '<p>You learn about the elements and make a tiny storm in a jar. It works!</p>', fx: 'Smarts +10, Happiness +5', next: nextClass });
+}
+function universe() {
+  show({ title: 'The Universe', sub: `Class ${S.classCount} of 5`, text: '<p>You study the stars through a giant telescope. You suck! You can barely remember your mentor’s name, much less the constellations on the map!</p>', fx: 'Smarts -10, Happiness -10', next: nextClass });
+}
+function multispecial() {
+  const ok = chance(0.5);
+  show({
+    title: 'Multispecial Studies', sub: `Class ${S.classCount} of 5`,
+    text: `<p>You learn about the other intelligent species. Your mentor explains that gnomes are gardeners who grow food, dwarves dig tunnels deep underground, goblins are fierce warriors who work as bodyguards, trolls are strong and strange, and ogres live in a city called Ravagog.</p><p>${ok ? 'You understand it all!' : 'You don’t understand any of it.'}</p>`,
+    fx: ok ? 'Smarts +10' : 'Smarts -5',
+    next: nextClass,
+  });
+}
+
+/* ---------- Foxfire, to midterms ---------- */
+function lunch() {
+  const p = pickPerson('nice');
+  const after = () => (chance(meanOdds()) ? hallway() : studySession());
+  show({
+    title: 'Lunch', sub: 'Foxfire',
+    text: `<p>You carry your tray into the cafeteria. ${nm(p)} waves at you.</p>`,
+    choices: [
+      { label: 'Sit with them', go: () => { S.friend = p; out('A new friend', `${nm(p)} becomes your friend!`, 'Happiness +10', after); } },
+      { label: 'Sit alone', go: () => out('Sitting alone', 'You read your notes while you eat.', 'Happiness -5, Smarts +5', after) },
+    ],
+  });
+}
+function hallway() {
+  const b = pickPerson('mean');
+  const after = () => (S.phase === 'post' ? familyPressure() : studySession());
+  show({
+    title: 'The hallway', sub: 'Foxfire',
+    text: `<p>${nm(b)} trips you in the hallway. Everyone laughs.</p>`,
+    fx: 'Happiness -10, Looks -5',
+    choices: [
+      { label: 'Tell a mentor', go: () => out('Tell a mentor', `${nm(b)} gets detention.`, 'Happiness +5', after) },
+      { label: 'Use your ability', go: () => (chance(0.5)
+        ? out('It works!', `Your ability works and ${nm(b)} runs away.`, 'Ego +10', after)
+        : out('It fails', tpl(`Your ability fails, and {name} {v:laughs/laugh} even harder.`, b), 'Ego -10', after)) },
+      { label: 'Walk away', go: () => out('Walk away', 'You walk away and think it over.', 'Ego -5, Smarts +5', after) },
+    ],
+  });
+}
+function studySession() {
+  const f = S.friend || pickPerson('nice');
+  const exam = S.phase === 'post' ? 'Finals' : 'Midterms';
+  const after = () => (S.phase === 'post' ? finals() : crushCuff());
+  show({
+    title: 'Study session', sub: 'Foxfire',
+    text: `<p>${exam} are coming! Your friend ${nm(f)} asks if you want to study together.</p>`,
+    choices: [
+      { label: 'Study', go: () => { S.hintNext = true; out('Study time', `You study hard with ${nm(f)}. You’ll get a hint on your next exam!`, 'Smarts +10, Happiness -5', after); } },
+      { label: 'Hang out instead', go: () => out('Hanging out', `You and ${nm(f)} goof off all afternoon.`, 'Happiness +10, Smarts -5', after) },
+    ],
+  });
+}
+function crushCuff() {
+  const two = S.fam === 'resp';
+  const p1 = pickPerson('any');
+  const p2 = two ? pickPerson('any', p1) : null;
+  const mult = two ? 2 : 1;
+  const after = () => (S.phase === 'post' ? endOfYear() : abilitySession());
+  show({
+    title: 'Crush cuff', sub: 'Foxfire',
+    text: two
+      ? `<p>You open your locker and find <b>two</b> crush cuffs: one from ${nm(p1)} and one from ${nm(p2)}!</p>`
+      : `<p>You open your locker and find a crush cuff from ${nm(p1)}.</p>`,
+    choices: [
+      { label: two ? 'Wear them' : 'Wear it', go: () => out('You wear it', 'Everyone notices your new crush cuff' + (two ? 's' : '') + '.', 'Happiness +10, Ego +5', after, mult) },
+      { label: two ? 'Give them back' : 'Give it back', go: () => out('You give it back', 'You politely hand it back.', 'Ego +10, Happiness -5', after, mult) },
+    ],
+  });
+}
+function abilitySession() {
+  const ok = chance(0.5);
+  show({
+    title: 'Ability session', sub: 'Foxfire',
+    text: `<p>Your mentor gives you one more chance to practice your ability before midterms.</p><p>${ok ? 'You nail it!' : 'You mess up.'}</p>`,
+    fx: ok ? 'Ego +10, Happiness +10' : 'Ego -10',
+    next: midterms,
+  });
+}
+function midterms() {
+  const hint = S.hintNext ? 1 : 0;
+  S.hintNext = false;
+  quiz({
+    title: 'Midterms', sub: 'Foxfire',
+    intro: 'Three questions. Get two right to pass.',
+    qs: sample(MIDTERMS, 3), hint,
+    onDone: r => (countTrue(r) >= 2 ? passedMidterms() : failedMidterms()),
+  });
+}
+function passedMidterms() {
+  show({ title: 'You passed midterms!', sub: 'Foxfire', text: '<p>You passed! Your friends throw you a party with mallowmelt.</p>', fx: 'Smarts +10, Happiness +20, Ego +10', next: midtermBreak });
+}
+function failedMidterms() {
+  show({
+    title: 'You failed midterms', sub: 'Foxfire',
+    text: `<p>You failed. You go home and cry.</p>${S.returned ? '<p>You’re sent back to Exillium, just in time for break.</p>' : ''}`,
+    fx: 'Happiness -20, Ego -20',
+    next: () => (S.returned ? exMidtermBreak() : exilliumSorting()),
+  });
+}
+
+/* ---------- Exillium, to midterms ---------- */
+function exilliumSorting() {
+  S.school = 'exillium';
+  if (S.phase === 'post') { ensureCoach(); return storm(); } // late transfers skip ahead
+  show({
+    title: 'Exillium', sub: 'Exillium',
+    text: '<p>You go to Exillium. The first thing you see is a large tent. In the tent are the coaches, and a Verminion leaps out and attacks you!</p>',
+    choices: [
+      { label: 'Kick it', go: () => hemisphere('right') },
+      { label: 'Run, hide, and trip it as it passes by you', go: () => hemisphere('ambi') },
+      { label: 'Trap the creature', go: () => hemisphere('left') },
+    ],
+  });
+}
+function hemisphere(side) {
+  S.coach = COACHES[side];
+  S.skillsPassed = [];
+  const order = shuffle(SKILLS);
+  const c = coach();
+  show({
+    title: S.coach.hemi, sub: 'Exillium',
+    text: `<p>You’re sorted into the ${S.coach.hemi}. ${nm(c)} is your coach.</p><p>${cap(PRONOUNS[c.pro].sub)} tells you you’re working on <b>${order[0]}</b> first. Then you’ll practice all 9 skills, one at a time.</p>`,
+    nextLabel: 'Start practicing',
+    next: () => practice(order, 0),
+  });
+}
+function practice(order, i) {
+  if (i >= order.length) return exilliumExam();
+  const skill = order[i];
+  const ok = chance(0.5);
+  if (ok) markPassed(skill);
+  show({
+    title: skill, sub: `Exillium · Skill ${i + 1} of 9`,
+    text: ok ? `<p class="good">You do it!</p>` : `<p class="bad">You fail.</p>`,
+    fx: ok ? 'Ego +10, Smarts +5' : 'Ego -30, Smarts -5',
+    nextLabel: i === order.length - 1 ? 'Continue' : 'Next skill',
+    next: () => practice(order, i + 1),
+  });
+}
+function exilliumExam() {
+  const passed = S.skillsPassed.length;
+  const rolls = SKILLS.map(skill => ({ skill, ok: S.skillsPassed.includes(skill) }));
+  const pass = passed >= 5;
+  show({
+    title: 'Exillium exam', sub: 'Exillium',
+    text: `<p>${nm(coach())} tests you on every skill you practiced. You passed <b>${passed} of 9</b>.</p>${skillList(rolls)}<p>${pass ? '<span class="good">You pass!</span> You get to take the Council test.' : '<span class="bad">You fail.</span>'}</p>`,
+    fx: pass ? 'Ego +20, Happiness +10' : 'Ego -20, Happiness -10',
+    next: () => (pass ? councilTest('pre') : mask()),
+  });
+}
+function mask() {
+  const toldOdds = meanOdds();
+  show({
+    title: 'The masks', sub: 'Exillium',
+    text: '<p>At Exillium, everyone wears a mask and nobody tells their real name. A kid in a silver mask sits next to you at the campfire.</p>',
+    choices: [
+      { label: 'Tell them your name', go: () => {
+        if (chance(toldOdds)) { S.mask = 'told'; out('Uh oh', 'The kid in the silver mask tells everyone your name.', 'Ego -10', verminion); }
+        else { S.mask = 'friend'; out('A secret friend', 'The kid in the silver mask becomes your friend.', 'Happiness +10', verminion); }
+      } },
+      { label: 'Keep it secret', go: () => { S.mask = 'secret'; out('Keep it secret', 'You keep your name to yourself. Smart.', 'Smarts +5', verminion); } },
+    ],
+  });
+}
+function verminion() {
+  const after = () => (S.phase === 'post' ? exilliumFinals() : nightWatch());
+  show({
+    title: 'The Verminion returns', sub: 'Exillium',
+    text: '<p>The Verminion is back, and this time it’s bigger!</p>',
+    choices: [
+      { label: 'Fight it', go: () => out('You fight it', 'You wrestle the Verminion away from camp.', 'Health -10, Ego +10', after) },
+      { label: 'Use a skill', go: () => pickSkill('Which skill do you use?', skill => (chance(0.5)
+        ? out(skill, `You use ${skill} and beat the Verminion!`, 'Ego +10', after)
+        : out(skill, `You try ${skill}, but the Verminion gets you.`, 'Health -10', after))) },
+      { label: 'Call your coach', go: () => out('Call your coach', `${nm(coach())} chases the Verminion off.`, 'Happiness +5', after) },
+    ],
+  });
+}
+function pickSkill(prompt, then) {
+  const list = usableSkills();
+  show({
+    title: 'Pick a skill', sub: 'Exillium',
+    text: `<p>${prompt}</p>${S.skillsPassed.length ? '' : '<p style="color:var(--muted);font-size:15px">You haven’t passed any skills yet, so you’ll just have to try one.</p>'}`,
+    choices: list.map(s => ({ label: s, go: () => then(s) })),
+  });
+}
+function nightWatch() {
+  const m = pickPerson('mean');
+  const after = () => (S.phase === 'post' ? storm() : exilliumMidterms());
+  show({
+    title: 'Night watch', sub: 'Exillium',
+    text: `<p>It’s your turn to keep watch at night. You hear something in the trees. It’s ${nm(m)} trying to steal your supplies.</p>`,
+    choices: [
+      { label: 'Stop them', go: () => out('You stop them', tpl('You tackle {name} and get your supplies back.', m), 'Health -5, Ego +10', after) },
+      { label: 'Let them', go: () => out('You let them', tpl('{name} runs off with your supplies.', m), 'Happiness -10', after) },
+    ],
+  });
+}
+function exilliumMidterms() {
+  S.exMidDone = true;
+  const rolls = rollSkills(sample(SKILLS, 3));
+  rolls.forEach(r => { if (r.ok) markPassed(r.skill); });
+  const n = countTrue(rolls.map(r => r.ok));
+  show({
+    title: 'Exillium midterms', sub: 'Exillium',
+    text: `<p>${nm(coach())} tests you on 3 random skills. You pass <b>${n} of 3</b>.</p>${skillList(rolls)}`,
+    next: () => (n >= 2 ? councilTest('pre') : failedExMidterms()),
+  });
+}
+function failedExMidterms() {
+  const c = coach();
+  show({
+    title: 'You failed Exillium midterms', sub: 'Exillium',
+    text: `<p>${nm(c)} shakes ${PRONOUNS[c.pro].pos} head. You have to practice every skill again over break.</p>`,
+    fx: 'Ego -10, Happiness -10',
+    next: exMidtermBreak,
+  });
+}
+function exMidtermBreak() {
+  S.school = 'exillium';
+  S.phase = 'post';
+  ensureCoach();
+  const rolls = rollSkills(SKILLS);
+  const deltas = [];
+  rolls.forEach(r => {
+    if (r.ok) { markPassed(r.skill); deltas.push(...applyFx('Ego +5')); }
+    else deltas.push(...applyFx('Happiness -5'));
+  });
+  show({
+    title: 'Stuck at camp', sub: 'Exillium · Midterm break',
+    text: `<p>You’re stuck at camp practicing while everyone else goes home. ${nm(coach())} tests you on every skill again.</p>${skillList(rolls)}`,
+    deltas,
+    nextLabel: 'Roll for break',
+    next: () => breakDice(exilliumReturn),
+  });
+}
+
+/* ---------- Council test ---------- */
+function councilTest(when) {
+  S.council = { when, left: ['Bronte', 'Oralie', 'Terik', 'Emery'], liked: 0, talked: 0 };
+  councilMenu();
+}
+function councilMenu() {
+  const c = S.council;
+  if (c.talked >= 3) return councilResult();
+  show({
+    title: 'The Council test', sub: 'Eternalia',
+    text: (c.talked === 0
+      ? '<p>You are brought to Eternalia to be tested by the Council. Four Councillors are there: Bronte, Oralie, Terik, and Emery. You pick 3 of them to talk to, one at a time.</p>'
+      : `<p>So far, <b>${c.liked} of ${c.talked}</b> Councillor${c.talked === 1 ? '' : 's'} like${c.talked === 1 ? 's' : ''} you.</p>`)
+      + `<p>Who do you talk to next? (${3 - c.talked} left)</p>`,
+    choices: c.left.map(n => ({ label: `Councillor ${n}`, go: () => councillor(n) })),
+  });
+}
+function councillor(n) {
+  const c = S.council;
+  c.left = c.left.filter(x => x !== n);
+  const V = (text, liked) => verdict(n, text, liked);
+  const hi = {
+    Bronte: () => show({ title: 'Councillor Bronte', text: '<p>“Hmph. Why should I care who you are?”</p>', choices: [
+      { label: '“Because I work harder than anyone.”', go: () => V('He grunts approvingly.', true) },
+      { label: '“Sorry to bother you, Councillor.”', go: () => V('“Then don’t.”', false) },
+    ] }),
+    Oralie: () => show({ title: 'Councillor Oralie', text: '<p>She smiles. “How are you feeling today?”</p>', choices: [
+      { label: '“Honestly? Really nervous.”', go: () => V('“Thank you for being honest.”', true) },
+      { label: '“Totally fine!”', go: () => V('She tilts her head. She can feel that isn’t true.', false) },
+    ] }),
+    Terik: () => show({ title: 'Councillor Terik', text: '<p>“Finally, someone with manners!”</p>', choices: [
+      { label: 'Tell a joke', go: () => V('He laughs so hard his crown tilts.', true) },
+      { label: 'Complain about Exillium', go: () => V('“Everyone complains. Tell me something new.”', false) },
+    ] }),
+    Emery: () => show({ title: 'Councillor Emery', text: '<p>“Speak clearly and be brief.”</p>', choices: [
+      { label: '“Thank you for seeing me, Councillor.”', go: () => V('He nods.', true) },
+      { label: '“Hey, what’s up?”', go: () => V('His eyes narrow.', false) },
+    ] }),
+  };
+  const test = {
+    Bronte: () => quiz({ title: 'Councillor Bronte', intro: '“At least you don’t waste my time.”', qs: sample(MIDTERMS, 1),
+      onDone: r => V(r[0] ? 'He gives a tiny nod.' : 'He scowls.', r[0]) }),
+    Oralie: () => show({ title: 'Councillor Oralie', text: '<p>“Why do you want to return to Foxfire?”</p>', choices: [
+      { label: '“To learn and get better.”', go: () => V('She smiles warmly.', true) },
+      { label: '“Because Exillium is gross.”', go: () => V('Her smile fades.', false) },
+    ] }),
+    Terik: () => pickSkill('“Show me an Exillium skill.”', skill => {
+      const ok = chance(0.5);
+      V(ok ? `Your ${skill} works perfectly.` : `Your ${skill} fizzles out.`, ok);
+    }),
+    Emery: () => quiz({ title: 'Councillor Emery', intro: 'He asks you one question.', qs: sample(ENTRANCE, 1),
+      onDone: r => V(r[0] ? 'He writes something down, looking satisfied.' : 'He writes something down, frowning.', r[0]) }),
+  };
+  show({
+    title: `Councillor ${n}`, sub: 'Eternalia',
+    text: `<p>${{ Bronte: 'Grumpy and hard to impress.', Oralie: 'Kind. She’s an Empath who can feel if you’re lying.', Terik: 'Fair, and he likes a good laugh.', Emery: 'Serious and formal.' }[n]}</p>`,
+    choices: [{ label: 'Say hi', go: hi[n] }, { label: 'Start the test', go: test[n] }],
+  });
+}
+function verdict(n, text, liked) {
+  const c = S.council;
+  c.talked++;
+  if (liked) c.liked++;
+  show({
+    title: `Councillor ${n}`, sub: 'Eternalia',
+    text: `<p>${text}</p><p class="${liked ? 'good' : 'bad'}">Councillor ${n} ${liked ? 'likes you!' : 'doesn’t like you.'}</p>`,
+    next: councilMenu,
+  });
+}
+function councilResult() {
+  const c = S.council;
+  const pass = c.liked >= 2;
+  if (c.when === 'final') {
+    if (pass) return show({ title: 'The Council approves!', sub: 'Eternalia', text: `<p>${c.liked} of 3 Councillors liked you. You passed the Council test!</p>`, next: passedFinalsEx });
+    S.reason = 'almost';
+    return show({ title: 'The Council says no', sub: 'Eternalia', text: `<p>Only ${c.liked} of 3 Councillors liked you.</p>`, next: ending });
+  }
+  if (pass) {
+    return show({
+      title: 'Back to Foxfire!', sub: 'Eternalia',
+      text: `<p>${c.liked} of 3 Councillors liked you. The Council lets you return to Foxfire!</p>${S.ability ? '' : '<p>But first, since you never got an ability, the Council tests you for one.</p>'}`,
+      next: () => {
+        S.school = 'foxfire';
+        S.returned = true;
+        if (!S.ability) abilityTesting(hallway); else hallway();
+      },
+    });
+  }
+  show({
+    title: 'You stay at Exillium', sub: 'Eternalia',
+    text: `<p>Only ${c.liked} of 3 Councillors liked you. You stay at Exillium.</p>`,
+    fx: 'Ego -10',
+    next: () => (S.exMidDone ? exMidtermBreak() : mask()),
+  });
+}
+
+/* ---------- Midterm break ---------- */
+function midtermBreak() {
+  S.phase = 'post';
+  show({
+    title: 'Midterm break!', sub: 'Break',
+    text: '<p>School is out for break!</p>',
+    nextLabel: 'See what happens',
+    next: () => breakDice(familyBreak),
+  });
+}
+function breakDice(normalBreak) {
+  const r = Math.random() * 100;
+  if (r < 6) return caughtByNeverseen();
+  if (r < 12) return blackSwan();
+  if (r < 18) return neverseenInvite();
+  if (r < 22) return lightLeap();
+  if (r < 30) return alicorn();
+  normalBreak();
+}
+function familyBreak() {
+  ({ bad: badMatchBreak, resp: respBreak, norm: normalBreak })[S.fam]();
+}
+function badMatchBreak() {
+  show({
+    title: 'Break at home', sub: 'Break',
+    text: '<p>You spend break at home. Someone paints “BAD MATCH” on your front door. Your parents act like it’s fine, but you can tell they’re sad.</p>',
+    fx: 'Happiness -10',
+    choices: [
+      { label: 'Help them clean it', go: () => out('Cleaning up', 'You scrub the door together until it shines.', 'Happiness +10, Ego +5', backToSchool) },
+      { label: 'Find who did it', go: () => {
+        const m = pickPerson('mean');
+        chance(0.5) ? out('Caught!', tpl('You catch {name} with paint on {pos} hands.', m), 'Ego +15', backToSchool)
+                    : out('No luck', 'You never find out who did it.', 'Ego -5', backToSchool);
+      } },
+    ],
+  });
+}
+function respBreak() {
+  show({
+    title: 'The party', sub: 'Break',
+    text: '<p>Your family throws a huge party at your estate. Everyone important is there.</p>',
+    fx: 'Looks +10, Ego +10',
+    choices: [
+      { label: 'Dance', go: () => out('Dancing', `${nm(pickPerson('any'))} dances with you.`, 'Happiness +10', backToSchool) },
+      { label: 'Sneak off to the gardens', go: () => out('In the gardens', 'You overhear two Councillors whispering about the Neverseen.', 'Smarts +10', backToSchool) },
+    ],
+  });
+}
+function normalBreak() {
+  show({
+    title: 'A quiet break', sub: 'Break',
+    text: '<p>A quiet break. You sleep in and eat too much mallowmelt.</p>',
+    fx: 'Health +5, Happiness +10',
+    choices: [
+      { label: 'Visit a friend', go: () => out('Visiting a friend', `${nm(pickPerson('nice'))} shows you around Atlantis.`, 'Happiness +10', backToSchool) },
+      { label: 'Stay home and practice', go: () => (chance(0.5)
+        ? out('Practice pays off', 'Your ability works better!', 'Ego +10', backToSchool)
+        : out('Practice', 'You practice all break, but nothing changes.', null, backToSchool)) },
+    ],
+  });
+}
+function caughtByNeverseen() {
+  show({
+    title: 'Caught by the Neverseen', sub: 'Break',
+    text: '<p>You are walking home when people in cloaks with an eye symbol grab you. Everything goes black. You wake up in a dark room.</p>',
+    fx: 'Happiness -30, Health -10',
+    choices: [
+      { label: 'Try to escape', go: () => (chance(0.5)
+        ? out('You escape!', 'You squeeze out through a window and run.', 'Ego +20, Health -10', backToSchool)
+        : out('Caught again', 'They catch you. The goblins rescue you three days later.', 'Health -10, Happiness -10', backToSchool)) },
+      { label: 'Wait for rescue', go: () => out('Rescued', 'The goblins find you three days later.', 'Happiness +10', backToSchool) },
+      { label: 'Pretend to join them', go: () => { S.flags.neverseen = true; out('“Welcome, friend.”', 'They believe you and let you go home. You are now a <b>Neverseen member</b>.', 'Ego +10, Smarts +10', backToSchool); } },
+    ],
+  });
+}
+function blackSwan() {
+  show({
+    title: 'A black swan', sub: 'Break',
+    text: '<p>A note shows up in your room with a black swan drawn on it. It says: <i>“We’ve been watching you. Want to help?”</i></p>',
+    choices: [
+      { label: 'Join', go: () => { S.flags.blackswan = true; out('You join', 'You are now a <b>Black Swan member</b>.', 'Smarts +10, Ego +10', backToSchool); } },
+      { label: 'Burn the note', go: () => out('You burn the note', 'The swan curls up into ash.', 'Happiness +5', backToSchool) },
+    ],
+  });
+}
+function neverseenInvite() {
+  show({
+    title: 'A cloaked visitor', sub: 'Break',
+    text: '<p>A person in a cloak appears in your room. They say the Council is lying to everyone and you could help them change the world.</p>',
+    choices: [
+      { label: 'Join', go: () => { S.flags.neverseen = true; out('You join', 'You are now a <b>Neverseen member</b>.', 'Ego +20, Happiness -10', backToSchool); } },
+      { label: 'Say no', go: () => out('You say no', 'They vanish. You can’t sleep for a week.', 'Happiness -10, Health -5', backToSchool) },
+      { label: 'Tell the Council', go: () => (chance(meanOdds())
+        ? out('Nobody believes you', 'The Council thinks you’re lying.', 'Ego -10', backToSchool)
+        : out('The Council believes you', 'They thank you for your bravery.', 'Ego +20', backToSchool)) },
+    ],
+  });
+}
+function lightLeap() {
+  const why = S.flags.neverseen ? 'an assignment from the Neverseen' : S.flags.blackswan ? 'a secret Black Swan mission' : 'school looming ahead';
+  S.dead = true;
+  show({ title: 'Light leap', sub: 'Break', text: `<p>You light-leap with a broken crystal and don’t come back. You were too distracted by… ${why}.</p>`, next: ending });
+}
+function alicorn() {
+  show({ title: 'An alicorn!', sub: 'Break', text: '<p>You’re outside at night and an alicorn lands right in front of you. She lets you pet her.</p>', fx: 'Happiness +30, Looks +10, Ego +10', next: backToSchool });
+}
+
+/* ---------- Foxfire, break to finals ---------- */
+function backToSchool() {
+  if (S.school === 'exillium') return exilliumReturn();
+  const t = {
+    bad: ['People whisper again.', 'Happiness -5'],
+    resp: ['A crowd waits for you at the pyramid.', 'Ego +10'],
+    norm: ['Your friends save you a seat.', 'Happiness +10'],
+  }[S.fam];
+  show({
+    title: 'Back to school', sub: 'Foxfire',
+    text: `<p>Break is over. ${t[0]}</p>`,
+    fx: t[1],
+    next: () => (S.flags.neverseen ? neverseenMission() : S.flags.blackswan ? blackSwanMission() : hallway()),
+  });
+}
+function neverseenMission() {
+  show({
+    title: 'A note in your locker', sub: 'Foxfire',
+    text: '<p>A note in your locker tells you to steal a book from the mentors’ office.</p>',
+    choices: [
+      { label: 'Do it', go: () => (chance(0.5)
+        ? out('You got away with it', 'You slip the book under your cape and nobody notices.', 'Ego +10', familyPressure)
+        : out('Caught!', 'A mentor catches you. You are expelled and sent to Exillium.', 'Happiness -30', exilliumSorting)) },
+      { label: 'Refuse', go: () => { S.flags.neverseen = false; out('You refuse', 'You burn the note. You’re not a Neverseen member anymore… but they’re watching you now.', 'Happiness -10', familyPressure); } },
+    ],
+  });
+}
+function blackSwanMission() {
+  S.hintFinals = true;
+  show({
+    title: 'A Black Swan mission', sub: 'Foxfire',
+    text: '<p>A Black Swan note tells you to deliver a secret package to a gnome in the gardens. You do it. The gnome whispers a hint for your finals.</p>',
+    fx: 'Smarts +10, Ego +10',
+    next: familyPressure,
+  });
+}
+function familyPressure() {
+  if (S.fam === 'bad') {
+    return show({
+      title: 'Accused', sub: 'Foxfire',
+      text: '<p>A mentor accuses you of cheating on midterms.</p>',
+      choices: [{ label: 'Prove it', go: () => (chance(meanOdds())
+        ? out('They don’t believe you', 'No matter what you say, they don’t believe you.', 'Happiness -10, Smarts -5', abilityShowcase)
+        : out('They believe you', 'You prove you know it all. The mentor apologizes.', 'Ego +10', abilityShowcase)) }],
+    });
+  }
+  if (S.fam === 'resp') {
+    return show({ title: 'Family pressure', sub: 'Foxfire', text: '<p>Your parents say you <i>must</i> pass finals or you’ll embarrass the family.</p>', fx: 'Happiness -10, Smarts +10', next: abilityShowcase });
+  }
+  show({ title: 'A study partner', sub: 'Foxfire', text: '<p>A Vacker asks to be your study partner!</p>', fx: 'Happiness +10, Ego +10', next: abilityShowcase });
+}
+function abilityShowcase() {
+  const ok = chance(0.5);
+  show({
+    title: 'Ability showcase', sub: 'Foxfire',
+    text: `<p>The whole school watches each student show their ability.</p><p>${ok ? 'You do it perfectly and everyone cheers!' : 'You mess up in front of everyone.'}</p>`,
+    fx: ok ? 'Ego +20, Happiness +10' : 'Ego -20',
+    next: crushCuff,
+  });
+}
+function endOfYear() {
+  show({
+    title: 'End of year celebration', sub: 'Foxfire',
+    text: '<p>Your class does a dance in costume, like at the start of the year. This time you pick your costume.</p>',
+    choices: [
+      { label: 'Onyx Gremlin again', go: () => out('Onyx Gremlin', 'It’s funny now.', 'Ego -10, Happiness +10', studySession) },
+      { label: 'Something cool', go: () => (chance(0.5)
+        ? out('Something cool', 'Everyone loves it!', 'Looks +10', studySession)
+        : out('Something cool', 'It falls apart in the middle of the dance.', 'Looks -10', studySession)) },
+    ],
+  });
+}
+function finals() {
+  const hint = (S.hintNext ? 1 : 0) + (S.hintFinals ? 1 : 0);
+  S.hintNext = false; S.hintFinals = false;
+  const A = ABILITIES[S.ability];
+  const abilityQ = Q(A.q[0], A.q[1], A.q[2]);
+  quiz({
+    title: 'Finals', sub: 'Foxfire',
+    intro: 'Five questions, plus one about your own ability. Get 3 of the 5 right AND the ability question to pass.',
+    qs: sample(MIDTERMS.concat(FINALS), 5).concat([abilityQ]), hint,
+    onDone: r => {
+      const right = countTrue(r.slice(0, 5));
+      const abil = r[5];
+      if (right >= 3 && abil) passedFinals();
+      else if (right >= 3) almostPassed();
+      else failedFinals();
+    },
+  });
+}
+function passedFinals() {
+  S.reason = 'passedFox';
+  show({
+    title: 'You passed finals!', sub: 'Foxfire',
+    text: `<p>You passed your first year!</p>${S.fam === 'resp' ? '<p>Your parents finally relax.</p>' : ''}`,
+    fx: S.fam === 'resp' ? 'Smarts +20, Happiness +30, Ego +10' : 'Smarts +20, Happiness +20, Ego +10',
+    next: ending,
+  });
+}
+function almostPassed() {
+  S.reason = 'almost';
+  show({ title: 'Almost passed', sub: 'Foxfire', text: '<p>You got the questions right, but missed the one about your own ability. Your mentor lets you pass, but you have to do extra practice all summer.</p>', fx: 'Happiness -10, Smarts +10', next: ending });
+}
+function failedFinals() {
+  S.reason = 'failed';
+  show({
+    title: 'You failed finals', sub: 'Foxfire',
+    text: `<p>You failed. You have to repeat the year.</p>${S.fam === 'resp' ? '<p>Your parents won’t talk to you.</p>' : ''}`,
+    fx: S.fam === 'resp' ? 'Happiness -30, Ego -20' : 'Happiness -20, Ego -20',
+    next: ending,
+  });
+}
+
+/* ---------- Exillium, break to finals ---------- */
+function exilliumReturn() {
+  const wave = S.mask === 'friend';
+  show({
+    title: 'Back at Exillium', sub: 'Exillium',
+    text: `<p>You’re back at Exillium. The kid in the silver mask is waiting for you.</p><p>${wave ? 'They wave!' : 'They ignore you.'}</p>`,
+    next: nightWatch,
+  });
+}
+function storm() {
+  ensureCoach();
+  show({
+    title: 'The storm', sub: 'Exillium',
+    text: '<p>A huge storm hits the camp. The tents start blowing away.</p>',
+    choices: [
+      { label: 'Help the coaches', go: () => out('Helping out', `You and ${nm(coach())} hold the tents down together.`, 'Health -10, Ego +10, Happiness +10', verminion) },
+      { label: 'Use a skill', go: () => pickSkill('Which skill do you use?', skill => (chance(0.5)
+        ? out(skill, `You use ${skill} and save the tents!`, 'Ego +20', verminion)
+        : out(skill, `You try ${skill}… and blow away too.`, 'Health -15', verminion))) },
+      { label: 'Hide', go: () => out('Hiding', 'You hide under a rock until it’s over.', 'Happiness -10', verminion) },
+    ],
+  });
+}
+function exilliumFinals() {
+  const rolls = rollSkills(sample(SKILLS, 5));
+  rolls.forEach(r => { if (r.ok) markPassed(r.skill); });
+  const n = countTrue(rolls.map(r => r.ok));
+  const pass = n >= 3;
+  if (!pass) S.reason = 'exile';
+  show({
+    title: 'Exillium finals', sub: 'Exillium',
+    text: `<p>${nm(coach())} tests you on 5 random skills. You pass <b>${n} of 5</b>.</p>${skillList(rolls)}<p>${pass ? '<span class="good">You pass!</span> Now you face the Council.' : '<span class="bad">You fail.</span>'}</p>`,
+    next: () => (pass ? councilTest('final') : ending()),
+  });
+}
+function passedFinalsEx() {
+  S.reason = 'passedEx';
+  show({
+    title: 'You passed!', sub: 'Exillium',
+    text: `<p>You passed Exillium finals and the Council test. You passed your first year!</p>${S.fam === 'resp' ? '<p>Your parents finally relax.</p>' : ''}`,
+    fx: S.fam === 'resp' ? 'Smarts +20, Happiness +30, Ego +10' : 'Smarts +20, Happiness +20, Ego +10',
+    next: ending,
+  });
+}
+
+/* ---------- Endings ---------- */
+function endingKey() {
+  if (S.dead) return 'dead';
+  if (S.flags.neverseen) return 'neverseen';
+  if (S.flags.blackswan) return 'blackswan';
+  return S.reason || 'failed';
+}
+function ending() {
+  const E = ENDINGS[endingKey()];
+  const bars = STATS.map(k => `<div class="row"><span>${STAT_LABEL[k]}</span><div class="track"><div class="fill c-${k}" style="width:${S.st[k]}%"></div></div><b>${S.st[k]}%</b></div>`).join('');
+  main.innerHTML = `
+    <div class="card ending" data-ending="${endingKey()}">
+      <div class="endnum">Ending ${E.n} of 8</div>
+      <h2>${E.title}</h2>
+      <div class="text"><p>${E.text}</p></div>
+      <div class="finalbars">${bars}</div>
+      <div class="choices"></div>
+    </div>`;
+  main.querySelector('.choices').appendChild(makeButton('Play again', startScreen, 'gold'));
+  renderTop();
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   ADD PEOPLE PANEL
+   ========================================================= */
+const panel = $('#addPanel');
+function renderPeople() {
+  const ul = $('#peopleList');
+  if (!ADDED.length) { ul.innerHTML = '<li class="empty" style="background:none">Nobody added yet.</li>'; return; }
+  ul.innerHTML = ADDED.map((p, i) => `<li><span><b>${esc(p.name)}</b> (${p.pro}) · ${p.type === 'friend' ? '💛 Friend' : '😈 Bully'}</span><button type="button" data-i="${i}" aria-label="Remove ${esc(p.name)}">×</button></li>`).join('');
+}
+$('#addBtn').addEventListener('click', () => { renderPeople(); panel.hidden = false; $('#addName').focus(); });
+$('#addBack').addEventListener('click', () => { panel.hidden = true; });
+$('#peopleList').addEventListener('click', e => {
+  const i = e.target.dataset && e.target.dataset.i;
+  if (i === undefined) return;
+  ADDED.splice(+i, 1); saveAdded(); renderPeople();
+});
+$('#addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#addName').value.trim();
+  if (!name) return;
+  ADDED.push({ name, pro: $('#addPro').value, type: document.querySelector('input[name="addType"]:checked').value });
+  saveAdded(); renderPeople();
+  $('#addName').value = '';
+  $('#addName').focus();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) panel.hidden = true; });
+
+/* ---------- Go! ---------- */
+startScreen();
+</script>
+</body>
+</html>
