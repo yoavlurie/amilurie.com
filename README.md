@@ -48,6 +48,7 @@ Kinds of row:
 | Entry | What it shows |
 | --- | --- |
 | `['day','1-12-0']` | A date line. **Everything up to the next `day` appears together on that date.** The same date in two chats means both must be read before the next date unlocks. A new year (the last number) gets a bigger gap. |
+| `['day','1-26-10','after']` | Splits a date when the order of the chats matters. `'before'` shows ahead of that date's other chats, `'after'` only once they have been read. One chat can use both on the same date; the date line shows once. |
 | `[K,'HELLO!']` | A message from a character. `K` is one of the short names defined in the `const C='Chaos',...` line. |
 | `['note','<b>Leto</b> left the chat']` | A grey system line. |
 | `['name',K,'new chat name']` | Renames the chat. The sticky header switches to this name as it scrolls past, and the list shows the latest one. An optional fourth item replaces the default "renamed the chat" wording. |
