@@ -47,7 +47,7 @@ h2{font-size:32px;line-height:1.05;letter-spacing:-.02em;text-align:center;margi
 h1:focus,h2:focus{outline:0}
 .day,.note{text-align:center;color:var(--sub);font-size:13px}
 .day{font-weight:600;margin:30px 0 14px}.day.leap{margin-top:120px}
-.note{margin:12px 0}
+.note{margin:12px 0}.emoji{display:block;font-size:40px;line-height:1.2}
 .note b{color:var(--ink);font-weight:600}
 .msg{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:8px;margin-top:12px;align-items:end}
 .msg svg{width:36px;height:36px;border-radius:50%;grid-row:2}
@@ -105,10 +105,17 @@ Reah:`<rect width="100" height="100" fill="#cdb7ea"/><path d="M16 100Q10 16 50 1
 Prometheus:`<rect width="100" height="100" fill="#23304f"/><path d="M50 2Q58 16 74 14 72 28 86 36L80 58H20L14 36Q28 32 26 14 42 18 50 2Z" fill="#ff7a1a"/><path d="M50 16Q56 28 68 30L70 50H30L32 30Q44 28 50 16Z" fill="#ffd23f"/><circle cx="50" cy="62" r="27" fill="#dba27c"/>${eyes(58)}${smile(70)}`,
 Epametheus:`<rect width="100" height="100" fill="#ffd76a"/><circle cx="50" cy="56" r="29" fill="#e3ae88"/><path d="M20 52L24 24 36 34 46 18 56 32 70 20 80 52Q66 38 50 40T20 52Z" fill="#2d7a78"/>${eyes(56)}<circle cx="50" cy="74" r="5" fill="#111"/>`,
 Oceanus:`<rect width="100" height="100" fill="#0b4f7d"/><circle cx="50" cy="46" r="28" fill="#6fcbbd"/><path d="M22 56Q34 66 50 64T78 56Q86 84 70 82 64 98 50 90 36 98 30 82 14 84 22 56Z" fill="#d9f4ff"/><path d="M22 40Q18 12 40 18 50 6 62 18 82 12 78 40 64 28 50 30 36 28 22 40Z" fill="#d9f4ff"/>${eyes(46)}<path d="M42 71h16" stroke="#0b4f7d" stroke-width="4" stroke-linecap="round"/>`,
-Leto:`<rect width="100" height="100" fill="#a9dfc0"/><path d="M20 92Q12 18 50 18T80 92Q66 98 50 90 34 98 20 92Z" fill="#f1cf62"/><circle cx="50" cy="54" r="26" fill="#8a5636"/><path d="M24 52Q28 26 50 28T76 52Q58 48 48 36 40 48 24 52Z" fill="#f1cf62"/>${eyes(56)}<path d="M40 68Q52 78 62 66" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`
+Leto:`<rect width="100" height="100" fill="#a9dfc0"/><path d="M20 92Q12 18 50 18T80 92Q66 98 50 90 34 98 20 92Z" fill="#f1cf62"/><circle cx="50" cy="54" r="26" fill="#8a5636"/><path d="M24 52Q28 26 50 28T76 52Q58 48 48 36 40 48 24 52Z" fill="#f1cf62"/>${eyes(56)}<path d="M40 68Q52 78 62 66" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
+Apollo:`<rect width="100" height="100" fill="#ff9f2e"/><path d="M50 50L50-6M50 50L90 10M50 50L106 50M50 50L10 10M50 50L-6 50M50 50L72-4M50 50L28-4M50 50L104 28M50 50L-4 28" stroke="#ffd75e" stroke-width="7"/><path d="M50 98Q24 98 26 78H74Q76 98 50 98Z" fill="#fff"/><circle cx="50" cy="54" r="27" fill="#e0a273"/><path d="M22 54Q14 24 36 24 44 12 58 20 80 18 78 54 72 38 58 40 40 44 34 38 26 42 22 54Z" fill="#f7d04a"/><path d="M26 36l10 3M32 28l8 7M74 36l-10 3M68 28l-8 7" stroke="#2f8a3e" stroke-width="6" stroke-linecap="round"/>${eyes(55)}<path d="M36 67H64Q61 80 50 80T36 67Z" fill="#fff" stroke="#111" stroke-width="2.5"/>`,
+Artemis:`<rect width="100" height="100" fill="#1f4d3a"/><circle cx="76" cy="24" r="17" fill="#f3efd2"/><path d="M4 8Q34 50 4 96" stroke="#b98a4e" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M4 8V96" stroke="#e8e2cc" stroke-width="2"/><path d="M66 34Q92 52 82 98H66Z" fill="#5a2d1a"/><circle cx="50" cy="56" r="26" fill="#c98459"/><path d="M24 56Q22 28 50 28T76 56Q70 42 50 41T24 56Z" fill="#5a2d1a"/><path d="M27 42Q50 32 73 42" stroke="#dfe6ee" stroke-width="5" fill="none"/><path d="M44 27a9 9 0 0 0 14 0 9 9 0 0 1-14 0Z" fill="#fff" stroke="#fff" stroke-width="3"/>${eyes(57)}<path d="M29 47l15 3M71 47l-15 3" stroke="#3a1a0e" stroke-width="4" stroke-linecap="round"/><path d="M41 72h17" stroke="#111" stroke-width="4" stroke-linecap="round"/>`,
+Ares:`<rect width="100" height="100" fill="#b3201f"/><path d="M14 34Q18-4 54 2 88 4 90 40L70 24H30Z" fill="#ffb02e"/><circle cx="50" cy="56" r="27" fill="#c98459"/><path d="M20 86Q14 18 50 18T80 86L66 78V56L58 46H42L34 56V78Z" fill="#4c5361"/><path d="M20 86Q14 18 50 18V46H42L34 56V78Z" fill="#6c7585"/><g fill="#fff"><circle cx="42" cy="58" r="6"/><circle cx="58" cy="58" r="6"/></g><circle cx="43" cy="59" r="3"/><circle cx="57" cy="59" r="3"/><path d="M35 49l12 6M65 49l-12 6" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M41 76Q50 68 59 76" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>`,
+Hermes:`<rect width="100" height="100" fill="#58c4e8"/><path d="M26 34Q2 34 2 8 14 18 30 20ZM74 34Q98 34 98 8 86 18 70 20Z" fill="#fff"/><path d="M24 34Q8 32 6 20M76 34Q92 32 94 20" stroke="#c4d8e2" stroke-width="3" fill="none"/><circle cx="50" cy="58" r="27" fill="#e8b591"/><path d="M24 54Q28 40 38 46 50 36 62 46 72 40 76 54L74 38H26Z" fill="#7a4522"/><path d="M26 38Q28 14 50 14T74 38Z" fill="#f5c431"/><path d="M16 40H84" stroke="#d99a1c" stroke-width="7" stroke-linecap="round"/>${eyes(58)}<path d="M36 69H64Q62 83 50 83T36 69Z" fill="#7d1420"/><path d="M38 69H62V73H38Z" fill="#fff"/>`,
+Persephone:`<rect width="100" height="100" fill="#f7b6cf"/><path d="M18 100Q12 22 50 22T82 100Z" fill="#8a2d2a"/><circle cx="50" cy="58" r="26" fill="#f0c3a2"/><path d="M24 58Q24 32 50 32T76 58Q66 44 50 43T24 58Z" fill="#8a2d2a"/><path d="M22 42Q50 14 78 42" stroke="#4f9a45" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#fff"><circle cx="24" cy="38" r="8"/><circle cx="50" cy="25" r="9"/><circle cx="76" cy="38" r="8"/></g><g fill="#e2457c"><circle cx="37" cy="29" r="8"/><circle cx="63" cy="29" r="8"/></g><g fill="#f5c431"><circle cx="24" cy="38" r="3"/><circle cx="37" cy="29" r="3"/><circle cx="50" cy="25" r="3"/><circle cx="63" cy="29" r="3"/><circle cx="76" cy="38" r="3"/></g>${eyes(59)}${smile(70)}`,
+Hephestas:`<rect width="100" height="100" fill="#4a3a36"/><path d="M0 100V84Q20 70 36 84T70 82 100 80V100Z" fill="#ff7a1a"/><circle cx="50" cy="52" r="29" fill="#b9714a"/><path d="M22 60Q36 66 50 62T78 60Q86 98 50 98T22 60Z" fill="#3a1f16"/><path d="M22 46Q22 20 50 20T78 46Q62 34 50 35T22 46Z" fill="#3a1f16"/><circle cx="37" cy="48" r="9" fill="#fff"/><circle cx="63" cy="50" r="6" fill="#fff"/><circle cx="38" cy="49" r="4"/><circle cx="63" cy="51" r="3"/><path d="M27 38l18-2M56 42l15 4" stroke="#3a1f16" stroke-width="5" stroke-linecap="round"/><path d="M39 72Q52 82 63 68" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M68 30l8 9M76 31l-7 7" stroke="#8a4a30" stroke-width="3" stroke-linecap="round"/>`,
+Athena:`<rect width="100" height="100" fill="#7a86a8"/><path d="M46 20Q44-2 74 2 98 10 94 62L80 50Q78 22 46 20Z" fill="#2f5fd0"/><path d="M22 100Q18 40 50 40T78 100Z" fill="#2a1c16"/><circle cx="50" cy="58" r="25" fill="#a86d47"/><path d="M22 66Q16 16 50 16T78 66L70 52Q50 42 30 52Z" fill="#e8b93a"/><path d="M22 66Q16 16 50 16V46Q38 46 30 52Z" fill="#f7d666"/><path d="M50 18V46" stroke="#a87c18" stroke-width="4"/>${eyes(60)}<path d="M30 51h14M56 48l14 3" stroke="#2a1c16" stroke-width="4" stroke-linecap="round"/><path d="M42 74Q52 78 60 71" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>`
 };
 const face=n=>`<svg viewBox="0 0 100 100" role="img" aria-label="${n}">${art[n]}</svg>`;
-const C='Chaos',G='Gaia',U='Uranus',E='Eros',T='Tarturas',N='Nyx',K='Kronos',A='Atlas',R='Reah',P='Prometheus',Ep='Epametheus',O='Oceanus',L='Leto',Z='Zeus',Ha='Hades',Po='Poseidon',He='Hera',D='Demeter',Hs='Hestia';
+const C='Chaos',G='Gaia',U='Uranus',E='Eros',T='Tarturas',N='Nyx',K='Kronos',A='Atlas',R='Reah',P='Prometheus',Ep='Epametheus',O='Oceanus',L='Leto',Z='Zeus',Ha='Hades',Po='Poseidon',He='Hera',D='Demeter',Hs='Hestia',Ap='Apollo',Ar='Artemis',As='Ares',Hm='Hermes',Pe='Persephone',Hp='Hephestas',At='Athena';
 const selfie=`<svg viewBox="0 0 300 220" role="img" aria-label="Atlas takes a selfie while holding a jagged, twisting rock sky over his head"><defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e58a5b"/><stop offset="1" stop-color="#f3c58a"/></linearGradient></defs><rect width="300" height="220" fill="url(#dusk)"/><path d="M0 220V176L60 150 120 178 190 146 300 184V220Z" fill="#9a5a45"/><path d="M88 74L74 120 96 168 128 172 122 134 104 118 116 78Z" fill="#b9764e"/><path d="M84 220Q88 160 140 156H172Q222 160 230 220Z" fill="#d8d2c4"/><path d="M200 166L262 182 300 220H214Z" fill="#c98459"/><circle cx="156" cy="124" r="38" fill="#c98459"/><path d="M118 120Q116 82 156 82T194 120Q180 102 156 104T118 120Z" fill="#3a2418"/><circle cx="143" cy="122" r="6" fill="#fff"/><circle cx="171" cy="122" r="6" fill="#fff"/><circle cx="144" cy="121" r="3"/><circle cx="172" cy="121" r="3"/><path d="M134 110L150 114M180 110L164 114" stroke="#3a2418" stroke-width="4" stroke-linecap="round"/><rect x="142" y="138" width="30" height="11" rx="3" fill="#fff"/><path d="M149 138V149M157 138V149M165 138V149" stroke="#8a4a30" stroke-width="1.5"/><path d="M190 104q-7 10 0 14 7-4 0-14ZM122 134q-6 9 0 13 6-4 0-13Z" fill="#7cc8f2"/><path d="M0 0H300V44L276 72 254 48 226 84 204 54 176 76 150 50 126 82 98 74 80 88 62 52 34 78 0 46Z" fill="#33508f"/><path d="M0 0H300V20L262 40 220 22 170 46 120 20 70 42 24 22 0 34Z" fill="#4f74bd"/><path d="M40 60Q90 10 150 34T270 14" stroke="#9fbdf0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M78 72h40v12H82Z" fill="#c98459"/><g fill="#fff3b8"><circle cx="30" cy="36" r="2.5"/><circle cx="200" cy="14" r="2.5"/><circle cx="244" cy="52" r="2.5"/><circle cx="104" cy="50" r="2"/></g></svg>`;
 const room=`<svg viewBox="0 0 300 220" role="img" aria-label="A bare black room with a black-curtained window looking out on empty space"><rect width="300" height="220" fill="#1b1b21"/><path d="M0 220V178L46 156H254L300 178V220Z" fill="#101014"/><path d="M46 0V156M254 0V156M46 156H254M0 178L46 156M300 178L254 156" stroke="#2c2c35" stroke-width="2" fill="none"/><path d="M104 178L88 206H212L196 178Z" fill="#1c1e30"/><rect x="96" y="30" width="108" height="96" fill="#4a4a56"/><rect x="102" y="36" width="96" height="84" fill="#070a24"/><circle cx="166" cy="62" r="1.4" fill="#9aa2d8"/><path d="M150 36V120M102 78H198" stroke="#4a4a56" stroke-width="4"/><path d="M84 24H124Q122 78 104 134H80Q88 78 84 24ZM216 24H176Q178 78 196 134H220Q212 78 216 24Z" fill="#050507"/><path d="M97 26Q98 80 90 132M110 26Q110 80 98 132M203 26Q202 80 210 132M190 26Q190 80 202 132" stroke="#24242c" stroke-width="2" fill="none"/><path d="M74 24H226" stroke="#5c5c6a" stroke-width="4" stroke-linecap="round"/></svg>`;
 const bare=n=>art[n].replace(/^<rect[^>]*>/,'');
@@ -145,6 +152,10 @@ pic("Hades' fist punches Atlas in the face and spit goes flying",bg('#ffcf4a','<
 pic('Hera and Epametheus clash swords',bg('#c4a5dd','<path d="M0 176H300V220H0Z" fill="#7d5f98"/>')+fig('Hera',30,50,.72,'#0f8a78',arm('M66 90L98 84','#c98459'))+fig('Epametheus',198,50,.72,'#2d7a78',arm('M34 90L2 84','#e3ae88'))+at(106,112,.95,sword,34)+at(194,112,.95,sword,-34)+'<path d="M150 28l7 17 17-6-6 17 17 8-17 7 6 17-17-6-7 17-7-17-17 6 6-17-17-7 17-8-6-17 17 6Z" fill="#ffd23f"/>'),
 pic('Zeus throws a lightning bolt at Kronos',bg('#2b3563','<path d="M0 0H300V34Q262 56 226 36T150 40 76 36 0 40Z" fill="#48558f"/><path d="M0 180H300V220H0Z" fill="#1a2145"/>')+fig('Zeus',12,46,.76,'#f4f1e6',arm('M66 88L108 72','#e6b08a')+arm('M32 88L8 66','#e6b08a'))+fig('Kronos',214,50,.76,'#8c1c2b',arm('M66 90L96 60')+arm('M34 90L4 74'))+at(160,100,1.25,bolt,62)+'<path d="M204 74l-12-10M202 126l-12 10M210 100h-10" stroke="#fff6cf" stroke-width="5" stroke-linecap="round"/>'),
 pic("Kronos' head sits on the ground next to his body, both cartoonishly knocked out",bg('#c9b08c','<path d="M0 0H300V84Q230 66 150 84T0 80Z" fill="#e3a06a"/><path d="M0 130L40 112 70 130 210 126 252 108 300 130V84Q230 66 150 84T0 80Z" fill="#a98660"/>')+'<ellipse cx="190" cy="186" rx="96" ry="12" fill="#a58c68"/><ellipse cx="66" cy="190" rx="44" ry="10" fill="#a58c68"/><path d="M128 146Q120 164 130 184L236 192Q246 164 236 138Z" fill="#8c1c2b"/><path d="M128 146L236 138Q240 150 240 160L126 164Q124 156 128 146Z" fill="#ad2c3e"/>'+arm('M150 150L142 124 160 112')+'<path d="M236 154H280V146M238 178H282V170" stroke="#6b4330" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+at(20,96,.92,who('Kronos')+'<circle cx="38" cy="50" r="8.500" fill="#d9a077"/><circle cx="62" cy="50" r="8.500" fill="#d9a077"/><path d="M33 45l10 10M43 45l-10 10M57 45l10 10M67 45l-10 10" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M52 67v7q5 6 9 0v-7Z" fill="#e8708a"/>',-10))];
+// The Olympians' pictures
+const sans='font-family="-apple-system,Helvetica,Arial,sans-serif"';
+const cash=pic('20 dollars in Apple Cash, sent to Ares',bg('#17181c',`<path d="M0 220L300 40V220Z" fill="#23252b"/><text x="24" y="42" ${sans} font-size="20" font-weight="600" fill="#fff">apple cash</text><text x="150" y="138" ${sans} font-size="76" font-weight="700" fill="#fff" text-anchor="middle">20$</text><text x="24" y="196" ${sans} font-size="18" fill="#b9bcc6">to Ares</text>`));
+const search=pic('A phone screenshot of a search for annie or anny. The answer is annie.',bg('#eef0f4',`<rect x="16" y="16" width="268" height="40" rx="20" fill="#fff" stroke="#c9cdd6" stroke-width="2"/><circle cx="38" cy="34" r="7" fill="none" stroke="#5c6270" stroke-width="3"/><path d="M43 39l6 6" stroke="#5c6270" stroke-width="3" stroke-linecap="round"/><text x="58" y="42" ${sans} font-size="18" fill="#15171c">annie or anny</text><rect x="16" y="70" width="268" height="134" rx="16" fill="#fff"/><text x="34" y="124" ${sans} font-size="42" font-weight="700" fill="#15171c">annie</text><text x="34" y="150" ${sans} font-size="17" fill="#5c6270">movie</text><text x="34" y="186" ${sans} font-size="17" fill="#b3201f" text-decoration="line-through">anny</text><path d="M196 122H264V186H196Z" fill="#2b2f38"/><path d="M196 122L192 106 258 88 262 104Z" fill="#15171c"/><path d="M206 118l10-18 12-3-10 18ZM230 112l10-19 12-3-10 18Z" fill="#fff"/><path d="M222 140V172L250 156Z" fill="#fff"/>`));
 const chats=[
 {id:'primordial-gods',label:'group chat',start:'primordial gods',faces:[C,G,U,E,T,N],me:C,rows:[
 ['day','1-1-0'],
@@ -240,10 +251,43 @@ const chats=[
 ['day','1-24-10'],
 [Z,'my skull just broke open.'],[Ha,'dream come true!'],[Z,'then a goddes named athena came out.'],
 ['day','1-25-10'],
-[Z,'dude prometheus just made humans.'],[Hs,'and.then he stole my fire!'],[Z,'?'],[Hs,'he stole my fire!']]}];
+[Z,'dude prometheus just made humans.'],[Hs,'and.then he stole my fire!'],[Z,'?'],[Hs,'he stole my fire!']]},
+{id:'olympians',label:'group chat',start:'Olympians',faces:[Z,Ap,Ar,Hs,Ha,Po,He,D],me:Z,rows:[
+['day','1-19-10'],
+['name',Z,'Olympians','Zeus named the chat <b>"Olympians"</b>'],
+[Z,'hi.'],[Ap,'hi dad.'],[Ar,'im hunting. be quiet.'],[Z,'its time for you two to decide what u will be the god/goddess of.'],[Ap,'Archery, music, and confusing prophecies.'],[Ap,'also just normal to the point prophecies. them to.'],[Ar,'Hunting, the wild, hunting in the wild, and little girls.'],[Ar,'i put in the last 1 cause i like the movie Anny.'],[Ap,"if ur the goddess of little girls, i'll also be the god of little boys."],[Ap,'also Annie is a musical not a movie.'],[Ar,'its both!'],[Ap,'NO ITS NOT'],[Ar,'YES IT IS'],[Ap,'ITS NOT A MOVIE!'],[Hs,'whats not a movie?'],[Ap,'Annie!'],[Ar,'Anny!'],[Hs,'its spelled a-n-n-i-e annie.'],[Ar,'let me look it up.'],
+['pic','<b>Artemis</b> sent a screnshot of when she looked up the spelling of the movie annie or anny. it was annie.',search],
+[Hs,'we were right!'],[Z,'guys did u see the movie anny?'],[Ap,'Annie!'],[Ar,'its spelled annie!'],[Hs,'spell it right or not at all!'],
+['day','1-20-10'],
+['note','<b>Zeus</b> added <b>Ares</b>'],
+[As,'hello father. since i decided to be god of war, can u buy me a new sword.'],
+['pic','<b>Zeus</b> sent Ares 20$ in apple cash.',cash],
+[Z,'buy it urself.'],[As,'ok'],[Ha,'can i have 20$'],[Z,'no.'],[He,'bro that 20$ was from my account!'],[Po,'bro.'],[Hs,'thats sad.'],[As,'its my 20$ now!'],[D,'wait a sword only costs 5$.'],[He,'what did u spend the other 15$ on!?!?!'],[As,'a boar head for my room.'],[Ha,'?????'],[As,'its very cool.'],
+['day','1-21-10'],
+['note','<b>Zeus</b> added <b>hermes</b> to the chat'],
+[Hm,'HELLO!'],[As,'hi.'],[Hm,'HELLO'],[As,'hi.'],[Hm,'HELLO'],[As,'shut up.'],[Hm,'HELLO.'],[As,'I SAID SHUT UP!!!!!!!!!!!!'],[Ap,'Daddy, hermes stole my cowwwwws!'],[Z,'hermes, son, what do u want to be the god of?'],[Hm,'i want to be the god of merchants and travelers and justice and thieves farmers and arm-wrestling and normal wrestling.'],[Hm,'and dogs.'],[Ar,'like...feet? u wana be the god of feet?!?!'],
+['note','<b>Hermes</b> responded with eye roll emoji. <span class="emoji">🙄</span>'],
+['day','1-22-10'],
+['note','<b>Demeter</b> added <b>Persephone</b> to the chat.'],
+[Pe,'Hi. im the goddes of the harvest!'],[Ha,'Hi!'],
+['note','<b>Zeus</b> removed <b>Persophone</b> from the chat.'],
+[Z,'not an Olympian.'],[Ha,'aw she was pretty.'],[D,'U stay away from my daughter!'],
+['day','1-23-10'],
+['note','<b>Zeus</b> added <b>Hephestas</b> to the chat.'],
+[Hp,'hullo.'],[He,'wait hephestas i thought i pushed u off a mountain!'],[Hp,'im resilient'],[He,'I see.'],[Hp,"i'll be the god of the forge."],
+['day','1-24-10'],
+['note','<b>Zeus</b> added <b>Athena</b> to the chat.'],
+[At,"im athena. born from zeus's head. im the goddess of wisdom and war."],[As,'no im the god of war.'],[At,'no stupid! ur the god.of war that is gruesome and dumb, like u. im the god of strategy in war'],[As,'huh?'],[At,'what ever.'],
+['day','1-25-10'],
+[Po,"guys this titan dude named prometheus, he's super chopped, he got a bunch of clay and zeus was all like 'make things to worship us' and p-man was like 'ok' and he made humans out of clay and then they were chopped and cold so he was like ' i know! i'll give them fire' and so he went to olympus with, like, a cabbagge and put hestias fire in it and left and zeus got mad and chained him to a rock and every day an eagle comes and eats his liver and evrey night his liver grows back. and then zeus made this girl named pandora and sent her down into the mortal girl and told her not to open the box but the she was like 'i know! i'll open the box' and she opened the box and then demons came out. very scary. now the human race is plagued w/demons."],
+[He,'wow. long text.'],[Po,'i have a lot of time on my hands. nothing really happens under the sea.'],[Ap,'under the sea? that sounds like a song.'],[Z,'guy did u see that mortal danaë?'],[Ap,'omg she is hawt'],[Z,'fr'],[He,'zeus. dont even think about it!'],
+[Z,"to late. we had a kid named perseus. so his grandpa kicked danae and perseus out and they sailed in a box.and then they met a king who was all 'danae ur pretty' and perseus was like 'u stay away from my mommy!' and he was like, 'only if u get me the head of medusa!' and he was like 'ok' and now athena and hermes and me r gonna go help him."],
+[At,'we r?'],[Z,'yes'],
+['day','1-26-10'],
+[Hm,'perseus beat medusa!'],[Z,'yay.'],[Ap,'i made a song called under the sea! rejoice!'],[Z,'oh come on.']]}];
 const $=id=>document.getElementById(id);
-// One clock for the whole story. Every chat's days sit on one timeline, and a day only shows up
-// once the day before it has been read in every chat it happens in.
+// One clock for the whole story. Every chat's days sit on one timeline. The clock stays on the earliest
+// date that still has unread texts in any chat, and nothing after that date shows.
 const norm=d=>d.replace(/\.$/,''),when=d=>{const[a,b,y]=norm(d).split('-').map(Number);return y*1e4+a*100+b};
 const times=[...new Set(chats.flatMap(c=>c.rows.filter(r=>r[0]==='day').map(r=>norm(r[1]))))].sort((a,b)=>when(a)-when(b));
 for(const c of chats){c.days=[];for(const r of c.rows){if(r[0]==='day')c.days.push({t:times.indexOf(norm(r[1])),y:+norm(r[1]).split('-')[2],rows:[]});c.days.at(-1).rows.push(r)}}
@@ -252,9 +296,10 @@ const KEY='greek-gods-time';let now=0,read=new Set;
 const old=[...Array(15)].map((_,i)=>`1-${i+1}-0`).concat('1-17-10');
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){
  if(typeof s.now==='number'){s.now=old[s.now];s.read=s.read.map(k=>k.replace(/\d+$/,n=>old[n]))}
- now=Math.max(0,times.findLastIndex(t=>when(t)<=when(s.now)));read=new Set(s.read)}}catch{}
+ read=new Set(s.read)}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({now:times[now],read:[...read]}))}catch{}};
 const key=(c,d)=>c.id+' '+times[d.t],seen=c=>c.days.filter(d=>d.t<=now),open=c=>c.days[0].t<=now,unread=c=>seen(c).some(d=>!read.has(key(c,d)));
+const settle=()=>{const t=chats.flatMap(c=>c.days.filter(d=>!read.has(key(c,d))).map(d=>d.t));now=t.length?Math.min(...t):times.length-1};settle();
 const day=(c,d,i,fade)=>{let prev='';return `<section${fade?' class="new"':''}>`+d.rows.map(([k,a,b,x])=>{
  let h;
  if(k==='day')h=`<div class="day${i&&d.y!==c.days[i-1].y?' leap':''}" data-day="${norm(a)}">${a}</div>`;
@@ -271,7 +316,7 @@ const row=c=>{
  const l=last(([k])=>k!=='day'&&k!=='pic'),nm=last(([k])=>k==='name');
  const line=l[0]==='note'?plain(l[1]):l[0]==='name'?plain(l[3]||`${l[1]} renamed the chat "${l[2]}"`):l[0]==='add'?`${l[1]} added ${l[2]}`:`${l[0]}: ${l[1]}`;
  return `<a class="row" href="#${c.id}"><span class="group${c.faces.length<3?' two':''}">${c.faces.slice(0,4).map(face).join('')}</span><span class="info"><span class="top"><span>${unread(c)?'<span class="dot" role="img" aria-label="new texts"></span>':''}${c.label}</span><span>${times[seen(c).at(-1).t]}</span></span><b>${nm?nm[2]:c.start}</b><span class="line">${line}</span></span><svg class="go" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`};
-let cur=null,days=[],names=[],fresh=false,drawn=0,timer=0;const pos={};
+let cur=null,days=[],names=[],fresh=false,drawn=0,timer=0,since=0;const pos={};
 const sync=()=>{
  pos[cur?cur.id:'']=scrollY;
  if(!cur)return;
@@ -284,12 +329,13 @@ const inbox=()=>{
  $('today').textContent=times[now];
  $('list').innerHTML=chats.filter(open).sort((a,b)=>seen(b).at(-1).t-seen(a).at(-1).t).map(row).join('');
  $('again').hidden=!read.size};
-// Reaching the end of a chat and staying a moment counts as reading it
+// Reaching the end of a chat, after enough time to read what is new, counts as reading it
 const mark=()=>{
  for(const d of seen(cur))read.add(key(cur,d));
- while(now<times.length-1&&chats.every(c=>c.days.every(d=>d.t!==now||read.has(key(c,d)))))now++;
- save();draw()};
-const io=new IntersectionObserver(([e])=>{clearTimeout(timer);if(e.isIntersecting&&cur&&unread(cur))timer=setTimeout(mark,1100)});
+ settle();save();since=Date.now();draw()};
+// A new day needs time to be read: about 8 words a second, between 1.1 and 8 seconds
+const wait=()=>{const w=seen(cur).filter(d=>!read.has(key(cur,d))).flatMap(d=>d.rows).map(r=>r[0]==='name'?r[3]||r[2]:r[1]).join(' ').split(' ').length;return Math.max(1100,Math.min(8000,w*130)-(Date.now()-since))};
+const io=new IntersectionObserver(([e])=>{clearTimeout(timer);if(e.isIntersecting&&cur&&unread(cur))timer=setTimeout(mark,wait())});
 const draw=()=>{
  const ds=seen(cur),others=chats.filter(c=>c!==cur&&open(c)&&unread(c)),done=now===times.length-1&&!chats.some(unread);
  $('chat').innerHTML=ds.map((d,i)=>day(cur,d,i,drawn&&i>=drawn)).join('');drawn=ds.length;
@@ -304,6 +350,7 @@ const route=()=>{
  cur=c;fresh=false;clearTimeout(timer);
  $('inbox').hidden=!!c;$('thread').hidden=$('bar').hidden=!c;
  if(c){
+  if(moved)since=Date.now();
   $('faces').innerHTML=c.faces.map(face).join('');
   $('title').textContent=c.start;
   drawn=0;draw();
