@@ -25,9 +25,10 @@ It is listed on the Writing page (`writing.html`). New stories get a card there,
 There are no chapters. The story runs on one clock, by date, across every chat.
 
 - A reader starts on `1-1-0` and the list shows only the chats that exist by then.
-- Reaching the end of a chat and staying a moment counts as reading it. Once the current date has been read in every chat it happens in, the next date unlocks.
+- Reaching the end of a chat counts as reading it, once there has been time to read what is new (about 8 words a second, at most 8 seconds).
+- The clock stays on the earliest date that still has unread texts in any chat. Nothing after that date shows, in any chat, until those are read.
 - A new day in the open chat fades in below. New texts in another chat show as a "new texts" card at the bottom, and as a blue dot in the list. A chat joins the list on the date of its first text.
-- Progress is kept in the browser (`localStorage`, key `greek-gods-time`), so a refresh keeps the reader's place. It is saved by date, so new dates can be added anywhere without moving anyone. "Start over" on the list clears it.
+- Progress is kept in the browser (`localStorage`, key `greek-gods-time`), so a refresh keeps the reader's place. It is saved by date, so new dates can be added anywhere. A reader who is already past a new date goes back to it, and moves on again after reading it. "Start over" on the list clears it.
 
 ### Adding to the story
 
