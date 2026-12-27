@@ -12,7 +12,7 @@ Then open http://localhost:8765.
 
 ## greek mythology texting (`/greek-gods`)
 
-`greek-gods/index.html` is one self-contained page: its own CSS, script and drawings, nothing shared with the rest of the site. Keep it that way, and don't link `assets/style.css` into it.
+`greek-gods/index.html` has its own CSS and script, nothing shared with the rest of the site. Keep it that way, and don't link `assets/style.css` into it. Its images are beside it, in `greek-gods/faces/` and `greek-gods/photos/`.
 
 **Don't fix the spelling.** The misspellings in the story ("bord", "mistacs", "tourcher") are on purpose. Don't run a formatter or spellchecker over this file.
 
@@ -28,7 +28,7 @@ There are no chapters. The story runs on one clock, by date, across every chat.
 - Reaching the end of a chat counts as reading it, once there has been time to read what is new (about 8 words a second, at most 8 seconds).
 - The clock stays on the earliest date that still has unread texts in any chat. Nothing after that date shows, in any chat, until those are read.
 - A new day in the open chat fades in below. New texts in another chat show as a "new texts" card at the bottom, and as a blue dot in the list. A chat joins the list on the date of its first text.
-- The "contacts" button above the title opens `#contacts`: everyone who has sent a text up to the reader's current date, A to Z. It is built from the chats, so there is nothing to update.
+- The "contacts" button above the title opens `#contacts`: everyone who has sent a text up to the reader's current date, A to Z. It is built from the chats, so there is nothing to update. Clicking a name opens a profile (`#contact-zeus`) with what `profiles` says about them and the chats they have texted in. Someone with nothing in `profiles` shows "profile coming soon".
 - Progress is kept in the browser (`localStorage`, key `greek-gods-time`), so a refresh keeps the reader's place. It is saved by date, so new dates can be added anywhere. A reader who is already past a new date goes back to it, and moves on again after reading it. "Start over" on the list clears it.
 
 ### Adding to the story
@@ -54,7 +54,7 @@ Kinds of row:
 | `['note','<b>Leto</b> left the chat']` | A grey system line. |
 | `['name',K,'new chat name']` | Renames the chat. The sticky header switches to this name as it scrolls past, and the list shows the latest one. An optional fourth item replaces the default "renamed the chat" wording. |
 | `['add',C,'Tarturas']` | "Chaos added Tarturas". |
-| `['pic','caption',drawing]` | A picture with a caption. `drawing` is an SVG string like `selfie`, or a list of them, like `war`, for a photo album. Left out, it shows Nyx's room. Start the caption with the sender's name in `<b>`: if that is the chat's `me`, the picture goes on the right. |
+| `['pic','caption',drawing]` | A picture with a caption. `drawing` is a photo like `selfie`, or a list of them, like `war`, for a photo album. Left out, it shows Nyx's room. Start the caption with the sender's name in `<b>`: if that is the chat's `me`, the picture goes on the right. |
 
 To carry on an existing chat, add a `day` and its rows to the end of that chat's `rows`:
 
@@ -73,6 +73,14 @@ A new chat is a new object. It shows up in the list when the reader reaches its 
 
 Dates are read as three numbers with the year last, and sorted by year first, so `1-17-10` comes after `1-15-0`. Every chat must start with a `day`, and the days inside one chat must be in order. A slip in the year breaks this: in the 6 Peoples notes, `1-21-0` and `1-25-0` came after `1-20-10` and `1-24-10`, so they are in the story as `1-21-10` and `1-25-10`.
 
-New characters each need a drawing in the `art` object (a 100 by 100 SVG) and a short name in the `const C='Chaos',...` line.
+A profile goes in the `profiles` object, under the character's name as spelled in `cast`. A pair is a fact, a plain string is a paragraph:
+
+```js
+Zeus:[['god of','the sky'],'he talks a lot.'],
+```
+
+Pictures are files in `greek-gods/photos/`, named by the number in Ami's picture list (`p13.webp`), and used with `photo(13,width,height,'what it shows')`.
+
+A new character needs a name in the `cast` list, a short name in the `const C='Chaos',...` line, and a square face in `greek-gods/faces/`, named in small plain letters (`danae.webp`). Faces get cropped to a circle.
 
 After adding to the story, press "start over" and read it through to the end, checking that each date unlocks in turn and that the header name and date change where they should.
