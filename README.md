@@ -28,6 +28,7 @@ There are no chapters. The story runs on one clock, by date, across every chat.
 - Reaching the end of a chat counts as reading it, once there has been time to read what is new (about 8 words a second, at most 8 seconds).
 - The clock stays on the earliest date that still has unread texts in any chat. Nothing after that date shows, in any chat, until those are read.
 - A new day in the open chat fades in below. New texts in another chat show as a "new texts" card at the bottom, and as a blue dot in the list. A chat joins the list on the date of its first text.
+- The "contacts" button above the title opens `#contacts`: everyone who has sent a text up to the reader's current date, A to Z. It is built from the chats, so there is nothing to update.
 - Progress is kept in the browser (`localStorage`, key `greek-gods-time`), so a refresh keeps the reader's place. It is saved by date, so new dates can be added anywhere. A reader who is already past a new date goes back to it, and moves on again after reading it. "Start over" on the list clears it.
 
 ### Adding to the story
@@ -48,7 +49,7 @@ Kinds of row:
 | Entry | What it shows |
 | --- | --- |
 | `['day','1-12-0']` | A date line. **Everything up to the next `day` appears together on that date.** The same date in two chats means both must be read before the next date unlocks. A new year (the last number) gets a bigger gap. |
-| `['day','1-26-10','after']` | Splits a date when the order of the chats matters. `'before'` shows ahead of that date's other chats, `'after'` only once they have been read. One chat can use both on the same date; the date line shows once. |
+| `['day','1-26-10','after']` | Splits a date when the order of the chats matters. `'before'` shows ahead of that date's other chats, `'after'` only once they have been read. One chat can use both on the same date; the date line shows once. A number works too, for finer steps: `'before'` is -1, no mark is 0 and `'after'` is 1, so `-.5` comes between `'before'` and the unmarked chats. |
 | `[K,'HELLO!']` | A message from a character. `K` is one of the short names defined in the `const C='Chaos',...` line. |
 | `['note','<b>Leto</b> left the chat']` | A grey system line. |
 | `['name',K,'new chat name']` | Renames the chat. The sticky header switches to this name as it scrolls past, and the list shows the latest one. An optional fourth item replaces the default "renamed the chat" wording. |
