@@ -273,8 +273,8 @@ const chats=[
 ['pic','<b>Perseus</b> sent a photo of him, Pegasus, and Chrytaor (medusas kids, Chrytaor is a giant in full body golden armour) doing a selfie.',kids],
 [Md,"hi its medusa's sister. i got a hold of my sisters phone."],[Ps,'do i have to kill u to??????????'],[Md,'kill me?'],[Md,'did u kill medusa?'],[Ps,'yes.'],[Md,'u little idiot!!!'],[Md,'im gonna kill u!'],[Md,'im gonna kill u!'],[Md,'im gonna kill u!'],[Ps,'this is starting to get annoying.'],[Md,'im gonna kill u!'],[Ps,'no ur not.'],[Md,'im gonna kill u!'],[Md,'im gonna kill u!'],
 ['note','<b>Perseus</b> blocked <b>Medusa</b>']]}];
-// What each contact's profile says. A pair is a fact ("god of", "the sky"), a plain string is a paragraph.
-// Zeus:[['god of','the sky'],'he talks a lot.'],
+// What each contact's profile says: ['label','text']. A spoiler goes in as ['text','date'], and shows once every chat
+// has been read for that date. A date the story hasn't reached yet, like 'not yet', keeps it hidden. Pieces are joined as written.
 const profiles={
 Chaos:[['Pronouns','He/They'],['A.K.A.','The first god.'],['Notes','Primordial. The first god.']],
 Gaia:[['Pronouns','She/her'],['A.K.A.','Earth girl'],['Notes','Primordial. the second god. Goddess of the earth']],
@@ -283,26 +283,26 @@ Eros:[['Pronouns','He/They'],['A.K.A.','Hot stuff'],['Notes','Primordial. God of
 Tarturas:[['Pronouns','He/him'],['A.K.A.','T-man'],['Notes','Primordial. god of tarturas (a pit where all the wrongdoers go)']],
 Nyx:[['Pronouns','She/her'],['A.K.A.','god of night.'],['Notes','Primordial. god of night.']],
 Kronos:[['Pronouns','He/him'],['A.K.A.','Weird Beard'],['Notes','youngest and most brutal titan']],
-Atlas:[['Pronouns','He/Him'],['A.K.A.','Kronos’s General'],['Notes','Titan cursed to hold up the sky']],
+Atlas:[['Pronouns','He/Him'],['A.K.A.','Kronos’s General'],['Notes',['Titan cursed to hold up the sky','1-17-10']]],
 Reah:[['Pronouns','she/her'],['A.K.A.','Kronos’s wife'],['Notes','titan, wife of Kronos']],
-Prometheus:[['Pronouns','He/Him'],['A.K.A.','Bringer of fire'],['Notes','Titan who gave fire to humans but was punished by Zeus']],
+Prometheus:[['Pronouns','He/Him'],['A.K.A.',['Bringer of fire','1-25-10']],['Notes',['Titan who gave fire to humans but was punished by Zeus','1-25-10']]],
 Epametheus:[['Pronouns','He/Him'],['A.K.A.','brother of Prometheus'],['Notes','Titan who was the brother of Prometheus']],
 Oceanus:[['Pronouns','He/Him'],['A.K.A.','Titan of water'],['Notes','Titan of water and rivers']],
-Leto:[['Pronouns','She/hee'],['A.K.A.','mother Artemis and Apollo'],['Notes','Titan mother of Artemis and Apollo']],
-Zeus:[['Pronouns','He/Him'],['A.K.A.','God of lightning'],['Notes','God of lightning and justice. Son of Kronos and Reah King of the gods']],
-Hades:[['Pronouns','He/Him'],['A.K.A.','God of the underworld'],['Notes','Formidable god of the underworld. Brother of Zeus.']],
-Poseidon:[['Pronouns','He/Him'],['A.K.A.','God of the sea'],['Notes','god of the sea and earthquakes. Brother of Zeus.']],
-Hera:[['Pronouns','She/Her'],['A.K.A.','queen of the gods'],['Notes','Queen of the gods, goddess of marriage and wife of Zeus (even though he cheated on her)']],
-Demeter:[['Pronouns','She/her'],['A.K.A.','Goddess of wheat'],['Notes','goddess of the harvest and wheat']],
-Hestia:[['Pronouns','She/her'],['A.K.A.','Goddess of the hearth'],['Notes','Peaceful maiden goddess of the hearth']],
+Leto:[['Pronouns','She/her'],['A.K.A.',['mother of Artemis and Apollo','1-19-10']],['Notes','Titan',[' mother of Artemis and Apollo','1-19-10']]],
+Zeus:[['Pronouns','He/Him'],['A.K.A.',['God of lightning','1-17-0']],['Notes',['God of lightning and justice. ','1-17-0'],'Son of Kronos and Reah.',[' King of the gods','1-18-10']]],
+Hades:[['Pronouns','He/Him'],['A.K.A.',['God of the underworld','1-18-10']],['Notes',['Formidable god of the underworld. ','1-18-10'],'Brother of Zeus.']],
+Poseidon:[['Pronouns','He/Him'],['A.K.A.',['God of the sea','1-18-10']],['Notes',['god of the sea and earthquakes. ','1-18-10'],'Brother of Zeus.']],
+Hera:[['Pronouns','She/Her'],['A.K.A.',['queen of the gods','1-19-10']],['Notes',['Queen of the gods, goddess of marriage and wife of Zeus (even though he cheated on her)','1-19-10']]],
+Demeter:[['Pronouns','She/her'],['A.K.A.',['Goddess of wheat','1-17-0']],['Notes',['goddess of the harvest and wheat','1-17-0']]],
+Hestia:[['Pronouns','She/her'],['A.K.A.',['Goddess of the hearth','1-17-0']],['Notes',['Peaceful maiden goddess of the hearth','1-17-0']]],
 Apollo:[['Pronouns','He/Him'],['A.K.A.','god of the sun'],['Notes','god of light, healing, prophecy, poetry, music, little boys, and archery. Twin of Artemis']],
 Artemis:[['Pronouns','She/her'],['A.K.A.','Lady Artemis'],['Notes','Goddess of Hunting, the wild, and little girls']],
 Ares:[['Pronouns','He/him'],['A.K.A.','Gruesome idiot'],['Notes','god of War.']],
 Hermes:[['Pronouns','He/him'],['A.K.A.','god of many things, trickster of the gods, Messenger of the gods'],['Notes','god of messengers, communication, travel, boundaries, commerce, trickery, herds, fertility, guiding souls to the underworld, athletics, sports, music, and invention.']],
-Persephone:[['Pronouns','She/her'],['A.K.A.','Goddess of the seasons'],['Notes','wife of Hades. Daughter of Zeus and Demeter']],
-Hephestas:[['Pronouns','he/him'],['A.K.A.','Ugly god'],['Notes','Ugly son of Hera, goddess of the forge']],
+Persephone:[['Pronouns','She/her'],['A.K.A.','Goddess of the seasons'],['Notes',['wife of Hades. ','not yet'],'Daughter of Zeus and Demeter']],
+Hephestas:[['Pronouns','he/him'],['A.K.A.','Ugly god'],['Notes','Ugly son of Hera, god of the forge']],
 Athena:[['Pronouns','She/her'],['A.K.A.','The wisest goddess'],['Notes','The goddess of wisdom and war strategy']],
-Perseus:[['Pronouns','He/him'],['A.K.A.','the hero who slew Medusa'],['Notes','demigod son of Zeus and Danaë,he slew Medusa']],
+Perseus:[['Pronouns','He/him'],['A.K.A.',['the hero who slew Medusa','1-26-10 -0.5']],['Notes','demigod son of Zeus and Danaë',[', he slew Medusa','1-26-10 -0.5']]],
 Danaë:[['Pronouns','She/her'],['A.K.A.','Mother of Perseus'],['Notes','Mom of The hero Perseus']],
 Medusa:[['Pronouns','she/her'],['A.K.A.','stone head'],['Notes','the only non-immortal Gorgon. Can turn people into stone with a glance']]
 };
@@ -362,10 +362,13 @@ const contacts=()=>{
  const p=people();
  $('count').textContent=`${p.length} people have texted so far`;
  $('names').innerHTML=p.map(n=>`<li><a href="#${slug(n)}">${face(n)}<span>${n}</span>${go}</a></li>`).join('')};
+const past=t=>{const i=times.indexOf(t);return i>=0&&chats.every(c=>c.days.every(d=>d.t!==i||read.has(key(c,d))))&&i<=now};
 const profile=n=>{
- const b=profiles[n]||[],facts=b.filter(Array.isArray),text=b.filter(x=>!Array.isArray(x)),list=chats.filter(c=>sent(c,n));
+ let more=false;
+ const show=p=>typeof p==='string'?p:past(p[1])?p[0]:(more=true,'');
+ const facts=(profiles[n]||[]).map(([k,...p])=>[k,p.map(show).join('').trim()]).filter(f=>f[1]),list=chats.filter(c=>sent(c,n));
  $('pic').innerHTML=face(n);$('person').textContent=n;
- $('bio').innerHTML=b.length?(facts.length?`<dl>${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:'')+text.map(t=>`<p>${t}</p>`).join(''):'<p class="soon">profile coming soon</p>';
+ $('bio').innerHTML=(facts.length?`<dl>${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:'')+(more||!facts.length?'<p class="soon">more as the story goes on</p>':'');
  $('chatsin').textContent=`${n}'s chats`;
  $('in').innerHTML=list.map(row).join('')};
 // Reaching the end of a chat, after enough time to read what is new, counts as reading it
