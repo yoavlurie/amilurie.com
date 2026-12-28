@@ -28,7 +28,7 @@ There are no chapters. The story runs on one clock, by date, across every chat.
 - Reaching the end of a chat counts as reading it, once there has been time to read what is new (about 8 words a second, at most 8 seconds).
 - The clock stays on the earliest date that still has unread texts in any chat. Nothing after that date shows, in any chat, until those are read.
 - A new day in the open chat fades in below. New texts in another chat show as a "new texts" card at the bottom, and as a blue dot in the list. A chat joins the list on the date of its first text.
-- The "contacts" button above the title opens `#contacts`: everyone who has sent a text up to the reader's current date, A to Z. It is built from the chats, so there is nothing to update. Clicking a name opens a profile (`#contact-zeus`) with what `profiles` says about them and the chats they have texted in. Someone with nothing in `profiles` shows "profile coming soon".
+- The "contacts" button above the title opens `#contacts`: everyone who has sent a text up to the reader's current date, A to Z. It is built from the chats, so there is nothing to update. Clicking a name opens a profile (`#contact-zeus`) with what `profiles` says about them and the chats they have texted in. While something is hidden, or nothing is written, it shows "more as the story goes on".
 - Progress is kept in the browser (`localStorage`, key `greek-gods-time`), so a refresh keeps the reader's place. It is saved by date, so new dates can be added anywhere. A reader who is already past a new date goes back to it, and moves on again after reading it. "Start over" on the list clears it.
 
 ### Adding to the story
@@ -73,10 +73,10 @@ A new chat is a new object. It shows up in the list when the reader reaches its 
 
 Dates are read as three numbers with the year last, and sorted by year first, so `1-17-10` comes after `1-15-0`. Every chat must start with a `day`, and the days inside one chat must be in order. A slip in the year breaks this: in the 6 Peoples notes, `1-21-0` and `1-25-0` came after `1-20-10` and `1-24-10`, so they are in the story as `1-21-10` and `1-25-10`.
 
-A profile goes in the `profiles` object, under the character's name as spelled in `cast`. A pair is a fact, a plain string is a paragraph:
+A profile goes in the `profiles` object, under the character's name as spelled in `cast`. Each line is a label and its text. A spoiler goes in as `['text','date']` and stays hidden until every chat has been read for that date (with its part, if it has one: `'1-26-10 after'`). Use `'not yet'` for something the story hasn't reached:
 
 ```js
-Zeus:[['god of','the sky'],'he talks a lot.'],
+Zeus:[['Pronouns','He/Him'],['Notes','Son of Kronos and Reah.',[' King of the gods','1-18-10']]],
 ```
 
 Pictures are files in `greek-gods/photos/`, named by the number in Ami's picture list (`p13.webp`), and used with `photo(13,width,height,'what it shows')`.
